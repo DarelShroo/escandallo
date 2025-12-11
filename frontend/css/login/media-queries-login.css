@@ -1,0 +1,20 @@
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .loginContainer {
+    width: 95%;
+    padding: 1.5rem;
+  }
+
+  .loginContainer form div {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .loginContainer form div label {
+    text-align: left;
+  }
+
+  .loginContainer form div input {
+    text-align: left;
+  }
+}

@@ -1,0 +1,17 @@
+/* Logout Button Specific Styles */
+.logout-item {
+    margin-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1rem;
+}
+
+.logout-link {
+    color: #e74c3c !important;
+    /* Red color for logout */
+    transition: color 0.3s, background-color 0.3s;
+}
+
+.logout-link:hover {
+    background-color: rgba(231, 76, 60, 0.1) !important;
+    color: #c0392b !important;
+}

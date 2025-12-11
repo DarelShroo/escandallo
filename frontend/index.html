@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SmartEconomat</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            red: '#e34234',
+            dark: '#b32e25',
+            gray: '#e5e8e3',
+            text: '#1f1f1f',
+            bg: '#f3f4f6'
+          }
+        },
+        fontFamily: {
+          sans: ['Poppins', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Old CSS removed/commented -->
+<!-- <link rel="stylesheet" href="/css/index.css" /> -->
+<link rel="stylesheet" href="/css/components/notification.css" />
+<link href="https://unpkg.com/gridjs/dist/theme/mermaid.min.css" rel="stylesheet" />
+<script src="/scripts/html5-qrcode.min.js"></script>
+<script type="module" src="/scripts/index.js"></script>
+
+<body>
+  <div id="app" class="containerTemplate">
+    <div id="header"></div>
+
+    <div id="main" class="main">
+      <!-- Navigation Bar (Temporary, usually in header component) -->
+      <nav class="bg-white shadow mb-4 p-4 flex gap-4">
+        <a href="#" onclick="window.App.loadRoute('productos')"
+          class="text-brand-dark hover:text-brand-red font-medium">Productos</a>
+        <a href="#" onclick="window.App.loadRoute('inventario')"
+          class="text-brand-dark hover:text-brand-red font-medium">Inventario</a>
+        <a href="#" onclick="window.App.loadRoute('pedidos')"
+          class="text-brand-dark hover:text-brand-red font-medium">Pedidos</a>
+        <a href="#" onclick="window.App.loadRoute('recepcion')"
+          class="text-brand-dark hover:text-brand-red font-medium">Recepciones</a>
+        <a href="#" onclick="window.App.loadRoute('proveedores')"
+          class="text-brand-dark hover:text-brand-red font-medium">Proveedores</a>
+        <a href="#" onclick="window.App.loadRoute('incidencias')"
+          class="text-red-600 hover:text-red-800 font-bold">Incidencias ⚠️</a>
+      </nav>
+
+    </div>
+    <div id="footer"></div>
+  </div>
+</body>
+
+</html>

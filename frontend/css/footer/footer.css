@@ -1,0 +1,13 @@
+/* FOOTER */
+.footer {
+  background-color: var(--color-gris-claro);
+  padding: 1rem 2rem;
+  text-align: center;
+  color: var(--color-texto);
+  font-size: 0.9rem;
+}
+
+/* FOOTER FIJO (no empujado) */
+.footer {
+  flex-shrink: 0;
+}

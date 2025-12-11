@@ -1,0 +1,6 @@
+/* Reusing Login Styles but ensuring consistency */
+.loginContainer h2 {
+    text-align: center;
+    color: var(--color-principal);
+    margin-bottom: 1.5rem;
+}

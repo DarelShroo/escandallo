@@ -1,0 +1,43 @@
+/* Móvil */
+@media (max-width: 768px) {
+  /* Mostrar botón hamburguesa */
+  .menu-toggle {
+    display: flex;
+    margin-right: 1rem;
+  }
+
+  /* Ocultar nav por defecto */
+  .navHeader {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 0.5rem;
+    background-color: var(--color-gris-claro);
+    gap: 1rem;
+
+  }
+
+  /* Mostrar nav al pulsar hamburguesa */
+  .navHeader.active {
+    display: flex;
+
+  }
+
+  .navHeader ul {
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem 0;
+    gap: 1rem;
+  }
+}
+
+/* Ajuste tipografía móvil */
+@media (max-width: 480px) {
+  .appName {
+    font-size: 1.5rem;
+  }
+
+  .header img {
+    width: 60px;
+  }
+}

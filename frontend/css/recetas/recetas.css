@@ -1,0 +1,15 @@
+/* Ajustes para la sección Recetas */
+#recetas .activitySection ul li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+}
+
+#recetas .activitySection ul li .accion {
+  margin-left: 0.5rem;
+}
+
+#recetas .activitySection ul li:last-child {
+  border-bottom: none;
+}

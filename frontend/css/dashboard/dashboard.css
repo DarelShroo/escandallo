@@ -1,0 +1,28 @@
+/* TARJETAS */
+.cardsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.card {
+  flex: 1 1 200px;
+  background-color: var(--color-gris-claro);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-texto);
+}
+
+.card p {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-principal);
+}

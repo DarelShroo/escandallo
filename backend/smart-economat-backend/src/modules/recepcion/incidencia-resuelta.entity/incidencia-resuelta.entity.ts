@@ -1,0 +1,42 @@
+import {
+    Entity,
+    PrimaryGeneratedColumn,
+    Column,
+    ManyToOne,
+    JoinColumn,
+    CreateDateColumn,
+} from 'typeorm';
+import { Recepcion } from '../recepcion.entity/recepcion.entity';
+import { Usuario } from 'src/modules/usuario/usuario.entity/usuario.entity';
+
+@Entity('incidencia_resuelta')
+export class IncidenciaResuelta {
+    @PrimaryGeneratedColumn({ name: 'id_incidencia_resuelta' })
+    id!: number;
+
+    @ManyToOne(() => Recepcion, { onDelete: 'CASCADE' })
+    @JoinColumn({ name: 'id_recepcion' })
+    recepcion!: Recepcion;
+
+    @ManyToOne(() => Usuario, { onDelete: 'SET NULL', nullable: true })
+    @JoinColumn({ name: 'id_usuario_resolutor' })
+    usuarioResolutor?: Usuario;
+
+    @Column({ type: 'jsonb' })
+    datosOriginales!: {
+        productos: {
+            idPedidoProducto: string;
+            cantidadPedida: number;
+            cantidadRecibida: number;
+            diferencia: number;
+            observaciones?: string;
+        }[];
+        observacionesRecepcion?: string;
+    };
+
+    @Column({ type: 'text', nullable: true })
+    observacionesResolucion?: string;
+
+    @CreateDateColumn({ name: 'fecha_resolucion', type: 'timestamp' })
+    fechaResolucion!: Date;
+}

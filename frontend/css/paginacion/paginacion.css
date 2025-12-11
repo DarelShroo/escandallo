@@ -1,0 +1,22 @@
+/* PAGINACIÓN */
+.paginacion {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.paginacion a,
+.paginacion span {
+  margin: 0 0.3rem;
+  text-decoration: none;
+  color: var(--color-texto);
+}
+
+.paginacion a.active {
+  font-weight: bold;
+  color: var(--color-principal);
+}
+
+.paginacion a.disabled {
+  color: #aaa;
+  pointer-events: none;
+}

@@ -1,0 +1,131 @@
+<div id="usuarios" class="space-y-6">
+    <div class="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+        <h2 class="text-2xl font-bold text-gray-900">Usuarios</h2>
+        <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3 w-full sm:w-auto">
+            <button id="btnNuevoUsuario"
+                class="inline-flex justify-center items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-brand-red hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red w-full sm:w-auto">
+                <svg class="-ml-1 mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                Añadir Usuario
+            </button>
+        </div>
+    </div>
+
+    <div class="flex flex-col">
+        <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+            <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
+                <div class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
+                    <div id="tablaUsuarios" class="p-4 min-w-full"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Usuario -->
+    <div id="modalUsuario" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog"
+        aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div
+                class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-11/12 sm:w-full max-h-[90vh] overflow-y-auto">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                            <h3 class="text-lg leading-6 font-medium text-gray-900" id="modalTitle">Nuevo Usuario</h3>
+                            <form id="formUsuario" class="mt-4 space-y-4">
+                                <input type="hidden" id="usuarioId">
+
+                                <div>
+                                    <label for="nombre" class="block text-sm font-medium text-gray-700">Nombre *</label>
+                                    <input type="text" id="nombre" required
+                                        class="mt-1 focus:ring-brand-red focus:border-brand-red block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                                </div>
+
+                                <div>
+                                    <label for="username" class="block text-sm font-medium text-gray-700">Usuario
+                                        *</label>
+                                    <input type="text" id="username" required
+                                        class="mt-1 focus:ring-brand-red focus:border-brand-red block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                                </div>
+
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700">Email *</label>
+                                    <input type="email" id="email" required
+                                        class="mt-1 focus:ring-brand-red focus:border-brand-red block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                                </div>
+
+                                <div id="passwordContainer">
+                                    <label for="password" class="block text-sm font-medium text-gray-700">Contraseña
+                                        *</label>
+                                    <input type="password" id="password"
+                                        class="mt-1 focus:ring-brand-red focus:border-brand-red block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                                    <p class="text-xs text-gray-500 mt-1 hidden" id="passwordHelp">Dejar en blanco para
+                                        mantener la actual</p>
+                                </div>
+
+                                <div>
+                                    <label for="rol" class="block text-sm font-medium text-gray-700">Rol *</label>
+                                    <select id="rol" required
+                                        class="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-brand-red focus:border-brand-red sm:text-sm">
+                                        <option value="alumno">Alumno</option>
+                                        <option value="profesor">Profesor</option>
+                                        <option value="admin">Administrador</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex items-center">
+                                    <input id="activo" type="checkbox"
+                                        class="h-4 w-4 text-brand-red focus:ring-brand-red border-gray-300 rounded">
+                                    <label for="activo" class="ml-2 block text-sm text-gray-900">
+                                        Activo
+                                    </label>
+                                </div>
+
+                                <div class="border-t border-gray-200 pt-4 mt-4">
+                                    <h4 class="text-sm font-medium text-gray-900 mb-2">Información Adicional (Opcional)
+                                    </h4>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <label for="cial_profesor"
+                                                class="block text-sm font-medium text-gray-700">CIAL Profesor</label>
+                                            <input type="text" id="cial_profesor"
+                                                class="mt-1 focus:ring-brand-red focus:border-brand-red block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <label for="numero_clase"
+                                                    class="block text-sm font-medium text-gray-700">Nº Clase</label>
+                                                <input type="text" id="numero_clase"
+                                                    class="mt-1 focus:ring-brand-red focus:border-brand-red block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                                            </div>
+                                            <div>
+                                                <label for="aula"
+                                                    class="block text-sm font-medium text-gray-700">Aula</label>
+                                                <input type="text" id="aula"
+                                                    class="mt-1 focus:ring-brand-red focus:border-brand-red block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
+                                    <button type="submit"
+                                        class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-brand-red text-base font-medium text-white hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red sm:ml-3 sm:w-auto sm:text-sm">
+                                        Guardar
+                                    </button>
+                                    <button type="button"
+                                        class="close-modal mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red sm:mt-0 sm:w-auto sm:text-sm">
+                                        Cancelar
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

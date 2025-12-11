@@ -1,0 +1,63 @@
+/**
+ * Constantes globales de la aplicación.
+ * Contiene mensajes de notificación y textos para la UI.
+ */
+export const CONSTANTS = {
+    NOTIFICATIONS: {
+        SUCCESS: 'Éxito',
+        ERROR: 'Error',
+        WARNING: 'Aviso',
+        INFO: 'Info',
+        LOAD_ERROR: 'Error al cargar datos',
+        SAVE_SUCCESS: 'Guardado correctamente',
+        SAVE_ERROR: 'Error al guardar',
+        DELETE_SUCCESS: 'Eliminado correctamente',
+        DELETE_ERROR: 'Error al eliminar',
+        AUTH_ERROR: 'No estás autenticado',
+    },
+    PRODUCTOS: {
+        LOAD_ERROR: 'Error al cargar productos',
+        SAVE_SUCCESS: 'Producto guardado correctamente',
+        SAVE_ERROR: 'Error al guardar el producto',
+        DELETE_TITLE: 'Eliminar Producto',
+        DELETE_CONFIRM: '¿Estás seguro de eliminar este producto?',
+        DELETE_SUCCESS: 'Producto eliminado correctamente',
+        DELETE_ERROR: 'Error al eliminar el producto',
+        PROVIDER_LINK_SUCCESS: 'Proveedor vinculado correctamente',
+        PROVIDER_LINK_ERROR: 'Error al añadir proveedor',
+        PROVIDER_UNLINK_TITLE: 'Desvincular Proveedor',
+        PROVIDER_UNLINK_CONFIRM: '¿Estás seguro de desvincular este proveedor?',
+        OFF_NO_BARCODE: 'Introduce un código de barras',
+        OFF_FOUND: 'Producto encontrado en Open Food Facts',
+        OFF_NOT_FOUND: 'Producto no encontrado en Open Food Facts',
+        OFF_ERROR: 'Error al buscar en Open Food Facts',
+        EDIT_TITLE: 'Editar Producto',
+        NEW_TITLE: 'Nuevo Producto',
+    },
+    INVENTARIO: {
+        LOAD_ERROR: 'Error al cargar datos de inventario',
+        EDIT_TITLE: 'Editar Item',
+        NEW_TITLE: 'Nuevo Item',
+        SAVE_SUCCESS: 'Item guardado correctamente',
+        SAVE_ERROR: 'Error al guardar item',
+        DELETE_TITLE: 'Eliminar Item',
+        DELETE_CONFIRM: '¿Estás seguro de eliminar este item del inventario?',
+        DELETE_SUCCESS: 'Item eliminado correctamente',
+        DELETE_ERROR: 'Error al eliminar item',
+        NO_CHANGES: 'No hay cambios para guardar',
+        STOCK_UPDATE_SUCCESS: 'Stock actualizado correctamente',
+        STOCK_UPDATE_ERROR: 'Error al actualizar stock',
+    },
+    PEDIDOS: {
+        LOAD_ERROR: 'Error al cargar datos de pedidos',
+        NO_PROVIDER_PRODUCTS: 'Este proveedor no tiene productos asignados. Vincula productos en la sección "Productos".',
+        SELECT_PROVIDER: 'Selecciona un proveedor',
+        ADD_PRODUCT_WARNING: 'Añade al menos un producto',
+        CREATE_SUCCESS: 'Pedido creado correctamente',
+        CREATE_ERROR: 'Error al crear el pedido',
+        DELETE_TITLE: 'Eliminar Pedido',
+        DELETE_CONFIRM: '¿Estás seguro de eliminar este pedido?',
+        DELETE_SUCCESS: 'Pedido eliminado correctamente',
+        DELETE_ERROR: 'Error al eliminar el pedido',
+    }
+};

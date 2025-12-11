@@ -1,0 +1,175 @@
+/* DASHBOARD GENERAL */
+.mainDashboard {
+  display: flex;
+  flex: 1;
+  height: 100%;
+  background-color: var(--color-fondo);
+}
+
+
+/* CONTENIDO PRINCIPAL */
+.contentArea {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contentArea h2 {
+  color: var(--color-principal);
+}
+
+/* SECCIONES (Placeholders) */
+#profile,
+#config {
+  display: none;
+}
+
+/* ESTILOS COMPARTIDOS (Movidos de productos.css y dashboard.css) */
+
+/* WRAPPER SECCIONES */
+.dashboard-section {
+  /* display: none;  <-- Eliminado porque ahora usamos router */
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* HEADERS DE SECCIÓN */
+.productos-header {
+  /* Usado también en Recetas */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+/* INPUTS BUSQUEDA */
+.input-buscar {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* BOTONES PRIMARIOS */
+.btn-primary {
+  background-color: var(--color-principal);
+  color: var(--color-blanco);
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+/* BOTONES ACCION (Editar/Eliminar) */
+.accion {
+  background: none;
+  border: none;
+  color: var(--color-principal);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.accion:hover {
+  color: var(--color-hover);
+}
+
+.accion.eliminar {
+  color: #dc3545;
+}
+
+.accion.eliminar:hover {
+  color: #a71d2a;
+}
+
+/* BOTONES SECUNDARIOS */
+.btn-secondary {
+  background-color: #e0e0e0;
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+/* MODAL GLOBAL STYLES */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-principal);
+  box-shadow: 0 0 0 2px rgba(var(--color-principal-rgb), 0.1);
+}
+
+.modal-actions {
+  margin-top: 2rem;
+  text-align: right;
+  border-top: 1px solid var(--color-borde);
+  padding-top: 1rem;
+}

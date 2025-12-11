@@ -1,0 +1,83 @@
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background-color: var(--color-gris-claro);
+  height: 60px; /* header más pequeño */
+  z-index: 1000;
+}
+
+.header img {
+  width: clamp(50px, 12%, 120px);
+  height: auto;
+  object-fit: contain;
+  margin-left: 1rem;
+}
+
+.appName {
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  flex-grow: 1;
+  text-align: center;
+  color: var(--color-texto);
+}
+
+/* NAV */
+.navHeader {
+  display: flex; /* visible en escritorio */
+  gap: 1.5rem;
+}
+
+.navHeader ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin-right: 1rem;
+}
+
+.navHeader a {
+  text-decoration: none;
+  color: var(--color-texto);
+  font-weight: 600;
+}
+
+.navHeader a:hover {
+  color: var(--color-principal);
+}
+
+/* BOTÓN HAMBURGUESA */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 2000;
+}
+
+.menu-toggle .bar {
+  height: 3px;
+  width: 100%;
+  background-color: var(--color-texto);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.menu-toggle.open .bar:nth-child(1) {
+  transform: rotate(45deg) translateY(8px);
+}
+.menu-toggle.open .bar:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.open .bar:nth-child(3) {
+  transform: rotate(-45deg) translateY(-8px);
+}
+
+.menu {
+  padding: 0.5rem 1.5rem;
+}

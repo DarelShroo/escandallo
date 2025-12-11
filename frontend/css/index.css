@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  /* Colores */
+  --color-rojo-engranaje: #e34234;
+  --color-negro-tipografia: #1f1f1f;
+  --color-gris-escudo: #e5e8e3;
+  --color-blanco: #ffffff;
+  --color-verde-grisaceo: #a7b0a2;
+  --color-gris-oscuro: #3b3b3b;
+  --color-rojo-oscuro: #b32e25;
+  --color-gris-claro: #f2f2f2;
+
+  --color-fondo: var(--color-blanco);
+  --color-texto: var(--color-negro-tipografia);
+  --color-principal: var(--color-rojo-engranaje);
+  --color-hover: var(--color-rojo-oscuro);
+  --color-borde: var(--color-gris-escudo);
+  --color-principal-rgb: 227, 66, 52;
+}
+
+/* Reset general */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Container Base con Flex para footer abajo */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  min-width: 350px;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url('../assets/vegetable_frame.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.containerTemplate {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  /*padding: 2rem;*/
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}

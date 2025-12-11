@@ -1,0 +1,116 @@
+<div id="recetas" class="space-y-6">
+  <div class="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+    <h2 class="text-2xl font-bold text-gray-900">Recetas</h2>
+    <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3 w-full sm:w-auto">
+      <div class="relative rounded-md shadow-sm w-full sm:w-auto">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <!-- HeroIcon: search -->
+          <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+        <input type="text" id="buscarReceta"
+          class="focus:ring-brand-red h-full focus:border-brand-red block w-full pl-10 sm:text-sm border-gray-300 rounded-md"
+          placeholder="Buscar recetas...">
+      </div>
+      <button id="btnNuevaReceta"
+        class="inline-flex justify-center items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-brand-red hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red w-full sm:w-auto">
+        <!-- HeroIcon: plus -->
+        <svg class="-ml-1 mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+        Añadir Receta
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-white shadow overflow-hidden sm:rounded-md">
+    <ul id="listaRecetas" class="divide-y divide-gray-200">
+      <!-- Dynamic content will be loaded here -->
+    </ul>
+  </div>
+
+  <div id="paginationContainer"
+    class="bg-white px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6 hidden">
+    <!-- Dynamic pagination will be injected here -->
+  </div>
+
+  <!-- Modal Receta -->
+  <div id="modalReceta" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog"
+    aria-modal="true">
+    <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+      <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+      <div
+        class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-11/12 sm:w-full max-h-[90vh] overflow-y-auto">
+        <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+          <div class="sm:flex sm:items-start">
+            <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+              <h3 class="text-lg leading-6 font-medium text-gray-900" id="modalTitle">Nueva Receta</h3>
+              <form id="formReceta" class="mt-4 space-y-4">
+                <input type="hidden" id="recetaId">
+                <div>
+                  <label for="nombreReceta" class="block text-sm font-medium text-gray-700">Nombre *</label>
+                  <input type="text" id="nombreReceta" required
+                    class="mt-1 focus:ring-brand-red focus:border-brand-red block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">Ingredientes</label>
+                  <div id="ingredientesContainer" class="space-y-2 mt-1">
+                    <!-- Dynamic ingredient rows will be added here -->
+                  </div>
+                  <button type="button" id="btnAddIngrediente"
+                    class="mt-2 inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded text-brand-red bg-red-100 hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red">
+                    + Añadir Ingrediente
+                  </button>
+                </div>
+                <div>
+                  <label for="instrucciones" class="block text-sm font-medium text-gray-700">Instrucciones</label>
+                  <textarea id="instrucciones" rows="3"
+                    class="mt-1 focus:ring-brand-red focus:border-brand-red block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="tiempoValor" class="block text-sm font-medium text-gray-700">Tiempo</label>
+                    <div class="mt-1 flex rounded-md shadow-sm">
+                      <input type="number" id="tiempoValor" required min="1"
+                        class="focus:ring-brand-red focus:border-brand-red flex-1 block w-full rounded-none rounded-l-md sm:text-sm border-gray-300"
+                        placeholder="Valor">
+                      <select id="tiempoUnidad"
+                        class="focus:ring-brand-red focus:border-brand-red inline-flex items-center px-3 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 sm:text-sm">
+                        <option value="Minutos">Minutos</option>
+                        <option value="Horas">Horas</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="dificultad" class="block text-sm font-medium text-gray-700">Dificultad</label>
+                    <select id="dificultad"
+                      class="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-brand-red focus:border-brand-red sm:text-sm">
+                      <option value="Fácil">Fácil</option>
+                      <option value="Media">Media</option>
+                      <option value="Difícil">Difícil</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
+                  <button type="submit"
+                    class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-brand-red text-base font-medium text-white hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red sm:ml-3 sm:w-auto sm:text-sm">
+                    Guardar
+                  </button>
+                  <button type="button"
+                    class="close-modal mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red sm:mt-0 sm:w-auto sm:text-sm">
+                    Cancelar
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,221 @@
+import { api } from '../scripts/api.js';
+import { notifications } from './notification.js';
+import { showConfirm } from './confirm-modal.js';
+import { Grid, h } from "https://unpkg.com/gridjs@6.0.6/dist/gridjs.production.es.min.js";
+
+/**
+ * Inicializa el componente de Proveedores.
+ * Gestiona el listado y CRUD de proveedores.
+ */
+export function init() {
+    console.log('Proveedores component initialized');
+
+    // State
+    let proveedores = [];
+
+    // DOM Elements
+    const tablaProveedores = document.getElementById('tablaProveedores');
+    const btnNuevoProveedor = document.getElementById('btnNuevoProveedor');
+    const modalProveedor = document.getElementById('modalProveedor');
+    const formProveedor = document.getElementById('formProveedor');
+    const modalTitle = document.getElementById('modalTitle');
+    const closeModalBtn = document.querySelector('.close-modal');
+    const buscarProveedorInput = document.getElementById('buscarProveedor');
+
+    console.log('Proveedores Elements found:', {
+        tablaProveedores: !!tablaProveedores,
+        btnNuevoProveedor: !!btnNuevoProveedor,
+        modalProveedor: !!modalProveedor,
+        buscarProveedorInput: !!buscarProveedorInput
+    });
+
+    // Inputs
+    const proveedorIdInput = document.getElementById('proveedorId');
+    const nombreInput = document.getElementById('nombre');
+    const contactoInput = document.getElementById('contacto');
+    const telefonoInput = document.getElementById('telefono');
+
+    // Functions
+    const loadProveedores = async () => {
+        try {
+            console.log('Calling Backend: GET /proveedores');
+            proveedores = await api.get('/proveedores');
+            renderTable();
+        } catch (error) {
+            console.error('Error loading proveedores:', error);
+            notifications.show('Error', 'Error al cargar proveedores', 'error');
+        }
+    };
+
+    const filterProveedores = () => {
+        // Grid.js handles search
+    };
+
+    const renderTable = (data = proveedores) => {
+        const gridElement = document.getElementById('tablaProveedores');
+        if (!gridElement) return;
+
+        gridElement.innerHTML = '';
+
+        const gridData = data.map(proveedor => [
+            proveedor.nombre,
+            proveedor.contacto || '-',
+            proveedor.telefono || '-',
+            proveedor.id // Hidden ID
+        ]);
+
+        new Grid({
+            columns: [
+                'Nombre',
+                'Contacto',
+                'Teléfono',
+                {
+                    name: 'Acciones',
+                    formatter: (cell, row) => {
+                        const id = row.cells[row.cells.length - 1].data;
+                        return h('div', { className: 'flex justify-end space-x-2' },
+                            h('button', {
+                                className: 'text-brand-red hover:text-brand-dark mr-2',
+                                onClick: () => openModal(id)
+                            }, h('svg', { className: 'h-5 w-5', xmlns: 'http://www.w3.org/2000/svg', fill: 'none', viewBox: '0 0 24 24', stroke: 'currentColor' },
+                                h('path', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': '2', d: 'M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z' })
+                            )),
+                            h('button', {
+                                className: 'text-red-600 hover:text-red-900',
+                                onClick: () => deleteProveedor(id)
+                            }, h('svg', { className: 'h-5 w-5', xmlns: 'http://www.w3.org/2000/svg', fill: 'none', viewBox: '0 0 24 24', stroke: 'currentColor' },
+                                h('path', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': '2', d: 'M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16' })
+                            ))
+                        );
+                    }
+                },
+                { name: 'ID', hidden: true }
+            ],
+            data: gridData,
+            search: true,
+            resizable: true,
+            pagination: {
+                limit: 10
+            },
+            sort: true,
+            language: {
+                'search': {
+                    'placeholder': 'Buscar proveedores...'
+                },
+                'pagination': {
+                    'previous': 'Anterior',
+                    'next': 'Siguiente',
+                    'showing': 'Mostrando',
+                    'results': () => 'resultados'
+                }
+            },
+            className: {
+                table: 'min-w-full divide-y divide-gray-200',
+                thead: 'bg-gray-50',
+                th: 'px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider',
+                td: 'px-6 py-4 whitespace-nowrap text-sm text-gray-500'
+            }
+        }).render(gridElement);
+    };
+
+    const openModal = (id = null) => {
+        if (!modalProveedor) return;
+
+        if (id) {
+            // Edit Mode
+            const proveedor = proveedores.find(p => p.id == id);
+            if (!proveedor) return;
+
+            if (modalTitle) modalTitle.textContent = 'Editar Proveedor';
+            if (proveedorIdInput) proveedorIdInput.value = proveedor.id;
+            if (nombreInput) nombreInput.value = proveedor.nombre;
+            if (contactoInput) contactoInput.value = proveedor.contacto || '';
+            if (telefonoInput) telefonoInput.value = proveedor.telefono || '';
+        } else {
+            // Create Mode
+            if (modalTitle) modalTitle.textContent = 'Nuevo Proveedor';
+            if (formProveedor) formProveedor.reset();
+            if (proveedorIdInput) proveedorIdInput.value = '';
+        }
+        modalProveedor.classList.remove('hidden');
+    };
+
+    const closeModal = () => {
+        if (modalProveedor) {
+            modalProveedor.classList.add('hidden');
+        }
+    };
+
+    const saveProveedor = async (e) => {
+        e.preventDefault();
+
+        const data = {
+            nombre: nombreInput.value.trim(),
+            contacto: contactoInput.value.trim(),
+            telefono: telefonoInput.value.trim()
+        };
+
+        const id = proveedorIdInput.value;
+
+        try {
+            if (id) {
+                // Update
+                console.log(`Calling Backend: PATCH /proveedores/${id}`, data);
+                await api.request(`/proveedores/${id}`, 'PATCH', data);
+            } else {
+                // Create
+                console.log('Calling Backend: POST /proveedores', data);
+                await api.post('/proveedores', data);
+            }
+            closeModal();
+            loadProveedores();
+            notifications.show('Éxito', 'Proveedor guardado correctamente', 'success');
+        } catch (error) {
+            console.error('Error saving proveedor:', error);
+            notifications.show('Error', 'Error al guardar el proveedor', 'error');
+        }
+    };
+
+    const deleteProveedor = async (id) => {
+        const confirmed = await showConfirm('Eliminar Proveedor', '¿Estás seguro de eliminar este proveedor?');
+        if (!confirmed) return;
+
+        try {
+            console.log(`Calling Backend: DELETE /proveedores/${id}`);
+            await api.delete(`/proveedores/${id}`);
+            loadProveedores();
+            notifications.show('Éxito', 'Proveedor eliminado correctamente', 'success');
+        } catch (error) {
+            console.error('Error deleting proveedor:', error);
+            notifications.show('Error', 'Error al eliminar el proveedor', 'error');
+        }
+    };
+
+    // Event Listeners
+    console.log('Attaching Proveedores event listeners...');
+
+    if (buscarProveedorInput) {
+        // Grid.js handles search
+    }
+
+    if (btnNuevoProveedor) {
+        btnNuevoProveedor.addEventListener('click', () => openModal());
+    }
+
+    if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', closeModal);
+    }
+
+    if (formProveedor) {
+        formProveedor.addEventListener('submit', saveProveedor);
+    }
+
+    window.addEventListener('click', (e) => {
+        if (modalProveedor && e.target === modalProveedor) {
+            closeModal();
+        }
+    });
+
+    // Initial Load
+    loadProveedores();
+}
