@@ -1,8 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
-
 :root {
   /* Colores */
-  --color-rojo-engranaje: #e34234;
+  --color-rojo-engranaje: #d32f2f;
   --color-negro-tipografia: #1f1f1f;
   --color-gris-escudo: #e5e8e3;
   --color-blanco: #ffffff;
@@ -24,7 +22,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
 }
 
 /* Container Base con Flex para footer abajo */
@@ -51,7 +49,7 @@ body::after {
   height: 100%;
   pointer-events: none;
   z-index: 9999;
-  background-image: url('../assets/vegetable_frame.png');
+  background-image: url("../assets/vegetable_frame.png");
   background-size: 100% 100%;
   background-repeat: no-repeat;
 }

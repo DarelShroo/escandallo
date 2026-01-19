@@ -35,7 +35,6 @@ export class RecepcionController {
   }
 
   @Get('incidencias')
-  @UseGuards(JwtAuthGuard)
   findIncidencias(): Promise<any[]> {
     return this.recepcionService.findIncidencias();
   }

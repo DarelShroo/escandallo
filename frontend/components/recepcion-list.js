@@ -1,6 +1,6 @@
 import { api } from '../scripts/api.js';
 import { notifications } from './notification.js';
-import { Grid, h } from "https://unpkg.com/gridjs@6.0.6/dist/gridjs.production.es.min.js";
+
 
 /**
  * Inicializa el listado de recepciones.
@@ -36,11 +36,34 @@ export async function init() {
         }
     };
 
-    const renderTable = (pedidos) => {
+    const renderTable = async (pedidos) => {
         const gridElement = document.getElementById('tabla-pedidos-recepcion');
         if (!gridElement) return;
 
         gridElement.innerHTML = '';
+
+        // Lazy load Grid.js
+        const { Grid, h } = await import("/js/vendor/gridjs.production.es.min.js");
+
+        // Fix for WAVE "Redundant title text" via MutationObserver
+        const observer = new MutationObserver((mutations) => {
+            const buttons = gridElement.querySelectorAll('.gridjs-pages button');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('title')) {
+                    btn.removeAttribute('title');
+                }
+            });
+            // Also fix container label if missing
+            const container = gridElement.querySelector('.gridjs-container');
+            if (container && !container.getAttribute('aria-label')) {
+                container.setAttribute('aria-label', 'Listado de recepciones');
+            }
+        });
+
+        observer.observe(gridElement, {
+            childList: true,
+            subtree: true
+        });
 
         const gridData = pedidos.map(p => [
             p.id.substring(0, 8) + '...',
@@ -136,8 +159,8 @@ export async function init() {
             className: {
                 table: 'min-w-full divide-y divide-gray-200',
                 thead: 'bg-gray-50',
-                th: 'px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider',
-                td: 'px-6 py-4 whitespace-nowrap text-sm text-gray-500'
+                th: 'px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider',
+                td: 'px-6 py-4 whitespace-nowrap text-sm text-gray-700'
             }
         }).render(gridElement);
     };

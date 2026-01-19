@@ -22,9 +22,14 @@ import { UpdateProductoDto } from '../dto/update-producto.dto';
 import { Producto } from '../producto.entity/producto.entity';
 import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
 
+import { ImageOptimizationService } from '../../../common/services/image-optimization.service';
+
 @Controller('productos')
 export class ProductosController {
-  constructor(private readonly productosService: ProductosService) { }
+  constructor(
+    private readonly productosService: ProductosService,
+    private readonly imageOptimizationService: ImageOptimizationService
+  ) { }
 
   @Post()
   @UseGuards(JwtAuthGuard)
@@ -49,6 +54,7 @@ export class ProductosController {
     @Request() req
   ): Promise<Producto> {
     if (file) {
+      await this.imageOptimizationService.optimizeImage(file.path);
       createProductoDto.pathImg = `uploads/${file.filename}`;
     }
     return this.productosService.create(createProductoDto, req.user?.userId);
@@ -87,6 +93,7 @@ export class ProductosController {
     @Request() req
   ): Promise<Producto> {
     if (file) {
+      await this.imageOptimizationService.optimizeImage(file.path);
       updateProductoDto.pathImg = `uploads/${file.filename}`;
     }
     return this.productosService.update(id, updateProductoDto, req.user?.userId);

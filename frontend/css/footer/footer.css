@@ -5,6 +5,7 @@
   text-align: center;
   color: var(--color-texto);
   font-size: 0.9rem;
+  min-height: 60px;
 }
 
 /* FOOTER FIJO (no empujado) */

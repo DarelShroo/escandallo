@@ -14,6 +14,8 @@ import { pipeline } from 'stream/promises';
 import { MovimientoService } from '../../movimiento/service/movimiento.service';
 import { TipoMovimiento } from '../../movimiento/enums/movimiento.enums';
 
+import { ImageOptimizationService } from '../../../common/services/image-optimization.service';
+
 @Injectable()
 export class ProductosService {
   private readonly logger = new Logger(ProductosService.name);
@@ -21,7 +23,8 @@ export class ProductosService {
   constructor(
     @InjectRepository(Producto)
     private readonly productoRepository: ProductoRepository,
-    private readonly movimientoService: MovimientoService
+    private readonly movimientoService: MovimientoService,
+    private readonly imageOptimizationService: ImageOptimizationService
   ) { }
 
   async create(createProductoDto: CreateProductoDto, userId?: string): Promise<Producto> {
@@ -156,6 +159,7 @@ export class ProductosService {
       if (response.body) {
         // @ts-ignore
         await pipeline(response.body, fileStream);
+        await this.imageOptimizationService.optimizeImage(filePath);
         return `uploads/productos/${filename}.jpg`;
       }
       return null;

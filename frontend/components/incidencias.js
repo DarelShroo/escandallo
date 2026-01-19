@@ -52,12 +52,12 @@ function renderStats(incidencias, container) {
 
     container.innerHTML = `
         <div class="bg-red-50 rounded-lg px-4 py-2 border border-red-200">
-            <div class="text-xs text-red-600 font-medium">Total Incidencias</div>
-            <div class="text-2xl font-bold text-red-700">${incidencias.length}</div>
+            <div class="text-xs text-red-700 font-medium">Total Incidencias</div>
+            <div class="text-2xl font-bold text-red-800">${incidencias.length}</div>
         </div>
         <div class="bg-orange-50 rounded-lg px-4 py-2 border border-orange-200">
-            <div class="text-xs text-orange-600 font-medium">Productos Afectados</div>
-            <div class="text-2xl font-bold text-orange-700">${productosConDiferencia}</div>
+            <div class="text-xs text-orange-800 font-medium">Productos Afectados</div>
+            <div class="text-2xl font-bold text-orange-800">${productosConDiferencia}</div>
         </div>
     `;
 }
@@ -109,7 +109,7 @@ function renderIncidencias(incidencias, container) {
                 }
                                 <div class="flex-1 min-w-0">
                                     <div class="text-sm font-medium text-gray-900">${producto.producto.nombre}</div>
-                                    <div class="text-xs text-gray-500 mt-1">${producto.proveedor.nombre}</div>
+                                    <div class="text-xs text-gray-700 mb-4">${producto.proveedor.nombre}</div>
                                 </div>
                                 <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${badgeClass}">
                                     ${badgeIcon} ${badgeText}
@@ -119,16 +119,16 @@ function renderIncidencias(incidencias, container) {
                             <!-- Quantities Grid -->
                             <div class="grid grid-cols-3 gap-3 text-center">
                                 <div class="bg-gray-50 rounded-lg p-2">
-                                    <div class="text-xs text-gray-500 font-medium">Pedido</div>
+                                    <div class="text-xs text-gray-700 font-medium">Pedido</div>
                                     <div class="text-base font-semibold text-gray-900 mt-1">${producto.cantidadPedida}</div>
                                 </div>
                                 <div class="bg-gray-50 rounded-lg p-2">
-                                    <div class="text-xs text-gray-500 font-medium">Recibido</div>
+                                    <div class="text-xs text-gray-700 font-medium">Recibido</div>
                                     <div class="text-base font-semibold ${isDiferencia ? 'text-red-600' : 'text-gray-900'} mt-1">${producto.cantidadRecibida}</div>
                                 </div>
                                 <div class="bg-gray-50 rounded-lg p-2">
-                                    <div class="text-xs text-gray-500 font-medium">Diferencia</div>
-                                    <div class="text-base font-bold ${diferencia < 0 ? 'text-red-600' : diferencia > 0 ? 'text-blue-600' : 'text-green-600'} mt-1">
+                                    <div class="text-xs text-gray-700 font-medium">Diferencia</div>
+                                    <div class="text-base font-bold ${diferencia < 0 ? 'text-red-700' : diferencia > 0 ? 'text-blue-700' : 'text-green-700'} mt-1">
                                         ${diferencia > 0 ? '+' : ''}${diferencia}
                                         ${isDiferencia ? `<div class="text-xs">(${porcentaje}%)</div>` : ''}
                                     </div>
@@ -139,7 +139,7 @@ function renderIncidencias(incidencias, container) {
                             ${producto.observaciones ? `
                                 <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-2">
                                     <div class="text-xs font-medium text-yellow-800">Observaciones:</div>
-                                    <div class="text-xs text-yellow-700 mt-1">${producto.observaciones}</div>
+                                    <div class="text-xs text-yellow-800 mt-1">${producto.observaciones}</div>
                                 </div>
                             ` : ''}
                         </div>
@@ -158,7 +158,7 @@ function renderIncidencias(incidencias, container) {
                 }
                             <div class="flex-1 min-w-0 pr-4">
                                 <div class="text-sm font-medium text-gray-900 break-words leading-tight">${producto.producto.nombre}</div>
-                                <div class="text-xs text-gray-500 mt-1 break-words leading-tight">${producto.proveedor.nombre}</div>
+                                <div class="text-xs text-gray-700 mt-1 break-words leading-tight">${producto.proveedor.nombre}</div>
                             </div>
                         </div>
                     </td>
@@ -166,10 +166,10 @@ function renderIncidencias(incidencias, container) {
                         <span class="text-sm font-medium text-gray-900">${producto.cantidadPedida}</span>
                     </td>
                     <td class="hidden md:table-cell px-4 py-3 text-center whitespace-nowrap" style="width: 80px;">
-                        <span class="text-sm font-medium ${isDiferencia ? 'text-red-600' : 'text-gray-900'}">${producto.cantidadRecibida}</span>
+                        <span class="text-sm font-medium ${isDiferencia ? 'text-red-700' : 'text-gray-900'}">${producto.cantidadRecibida}</span>
                     </td>
                     <td class="hidden md:table-cell px-4 py-3 text-center whitespace-nowrap" style="width: 100px;">
-                        <span class="text-sm font-bold ${diferencia < 0 ? 'text-red-600' : diferencia > 0 ? 'text-blue-600' : 'text-green-600'}">
+                        <span class="text-sm font-bold ${diferencia < 0 ? 'text-red-700' : diferencia > 0 ? 'text-blue-700' : 'text-green-700'}">
                             ${diferencia > 0 ? '+' : ''}${diferencia}
                             ${isDiferencia ? `<span class="text-xs block">(${porcentaje}%)</span>` : ''}
                         </span>
@@ -180,7 +180,7 @@ function renderIncidencias(incidencias, container) {
                         </span>
                     </td>
                     <td class="hidden md:table-cell px-4 py-3">
-                        <span class="text-xs text-gray-500 ${producto.observaciones ? '' : 'text-center block'}">${producto.observaciones || '-'}</span>
+                        <span class="text-xs text-gray-700 ${producto.observaciones ? '' : 'text-center block'}">${producto.observaciones || '-'}</span>
                     </td>
                 </tr>
             `;
@@ -193,8 +193,8 @@ function renderIncidencias(incidencias, container) {
                     <div class="flex items-center justify-between">
                         <div class="flex items-center space-x-4">
                             <div>
-                                <h3 class="text-lg font-semibold text-gray-900">Recepción #${incidencia.id}</h3>
-                                <p class="text-sm text-gray-500">Pedido: ${incidencia.pedido.id}</p>
+                                <h2 class="text-lg font-semibold text-gray-900">Recepción #${incidencia.id}</h2>
+                                <p class="text-sm text-gray-700">Pedido: ${incidencia.pedido.id}</p>
                             </div>
                             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
                                 ⚠ Incidencia
@@ -202,7 +202,7 @@ function renderIncidencias(incidencias, container) {
                         </div>
                         <div class="text-right">
                             <div class="text-sm font-medium text-gray-900">${fecha}</div>
-                            <div class="text-xs text-gray-500">Recepcionado por: ${incidencia.usuario.nombre}</div>
+                            <div class="text-xs text-gray-700">Recepcionado por: ${incidencia.usuario.nombre}</div>
                         </div>
                     </div>
                     ${incidencia.observaciones ? `
@@ -212,7 +212,7 @@ function renderIncidencias(incidencias, container) {
                                     <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
                                 </svg>
                                 <div class="ml-3">
-                                    <p class="text-sm text-yellow-700"><strong>Observaciones:</strong> ${incidencia.observaciones}</p>
+                                    <p class="text-sm text-yellow-800"><strong>Observaciones:</strong> ${incidencia.observaciones}</p>
                                 </div>
                             </div>
                         </div>
@@ -220,8 +220,9 @@ function renderIncidencias(incidencias, container) {
                 </div>
 
                 <!-- Products Table -->
-                <div class="overflow-x-auto">
+                <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Tabla de productos de incidencia #${incidencia.id}">
                     <table class="min-w-full divide-y divide-gray-200">
+                        <caption class="sr-only">Detalle de productos de la incidencia #${incidencia.id}</caption>
                         <thead class="hidden md:table-header-group bg-gray-100">
                             <tr>
                                 <th class="px-4 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider" style="width: 35%; min-width: 250px;">Producto</th>
@@ -241,7 +242,7 @@ function renderIncidencias(incidencias, container) {
                 <!-- Footer with Pedido Info and Resolver Button -->
                 <div class="bg-gray-50 px-6 py-3 border-t border-gray-200">
                     <div class="flex items-center justify-between">
-                        <div class="flex items-center text-xs text-gray-500">
+                        <div class="flex items-center text-xs text-gray-700">
                             <div>
                                 <span class="font-medium">Pedido realizado por:</span> ${incidencia.pedido.usuario.nombre}
                                 <span class="mx-2">•</span>
@@ -256,7 +257,8 @@ function renderIncidencias(incidencias, container) {
                             </div>
                         </div>
                         <button 
-                            class="resolver-incidencia-btn inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-orange-600 hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500"
+                            class="resolver-incidencia-btn inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-brand-dark hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red"
+                            style="background-color: #b32e25; color: white;"
                             data-recepcion-id="${incidencia.id}">
                             <svg class="-ml-1 mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -330,9 +332,9 @@ function renderResolverProducts(recepcion) {
                 <div class="flex items-center justify-between mb-2">
                     <div class="flex-1">
                         <div class="text-sm font-medium text-gray-900">${producto.nombre}</div>
-                        <div class="text-xs text-gray-500">Pedido: ${cantidadPedida} | Recibido: ${rp.cantidadRecibida}</div>
+                        <div class="text-xs text-gray-700">Pedido: ${cantidadPedida} | Recibido: ${rp.cantidadRecibida}</div>
                     </div>
-                    ${hasIncidencia ? `<span class="text-xs font-semibold text-red-600">Diferencia: ${diferencia > 0 ? '+' : ''}${diferencia}</span>` : '<span class="text-xs font-semibold text-green-600">✓ Completo</span>'}
+                    ${hasIncidencia ? `<span class="text-xs font-semibold text-red-700">Diferencia: ${diferencia > 0 ? '+' : ''}${diferencia}</span>` : '<span class="text-xs font-semibold text-green-700">✓ Completo</span>'}
                 </div>
                 <div class="flex items-center space-x-3">
                     <div class="flex-1">

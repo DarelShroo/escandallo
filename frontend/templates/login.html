@@ -1,47 +1,86 @@
-<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+<main
+  class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8"
+>
   <div class="max-w-md w-full space-y-8">
     <div>
-      <img class="mx-auto h-12 w-auto" src="../assets/header/image/logo.png" alt="SmartEconomat">
-      <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+      <img
+        class="mx-auto h-12 w-auto"
+        src="../assets/header/image/logo.webp"
+        alt="Logotipo de CIFP Virgen de Candelaria"
+        width="136"
+        height="48"
+      />
+      <h1 class="mt-6 text-center text-3xl font-bold text-gray-900">
         Inicia sesión en tu cuenta
-      </h2>
+      </h1>
     </div>
     <form class="mt-8 space-y-6" id="form">
       <div class="rounded-md shadow-sm -space-y-px">
         <div>
-          <label for="usuario" class="sr-only">Usuario</label>
-          <input id="usuario" name="usuario" type="text" required
+          <label
+            for="usuario"
+            class="block text-sm font-medium text-gray-700 mb-1"
+            >Usuario</label
+          >
+          <input
+            id="usuario"
+            name="usuario"
+            type="text"
+            required
             class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-brand-red focus:border-brand-red focus:z-10 sm:text-sm"
-            placeholder="Usuario">
+            placeholder="Usuario"
+          />
           <span id="error-usuario" class="error-msg px-3"></span>
         </div>
         <div>
-          <label for="password" class="sr-only">Contraseña</label>
-          <input id="password" name="password" type="password" required
+          <label
+            for="password"
+            class="block text-sm font-medium text-gray-700 mb-1"
+            >Contraseña</label
+          >
+          <input
+            id="password"
+            name="password"
+            type="password"
+            required
             class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-brand-red focus:border-brand-red focus:z-10 sm:text-sm"
-            placeholder="Contraseña">
+            placeholder="Contraseña"
+          />
           <span id="error-password" class="error-msg px-3"></span>
         </div>
       </div>
 
       <div class="flex items-center justify-between">
         <div class="text-sm">
-          <a href="registro" class="registerLink font-medium text-brand-red hover:text-brand-dark" data-link>
+          <a
+            href="registro"
+            class="registerLink font-medium text-brand-red hover:text-brand-dark"
+            data-link
+          >
             ¿No tienes cuenta? Regístrate
           </a>
         </div>
       </div>
 
       <div>
-        <button type="submit"
-          class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-brand-red hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red">
+        <button
+          type="submit"
+          class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-brand-red hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red"
+        >
           <span class="absolute left-0 inset-y-0 flex items-center pl-3">
             <!-- HeroIcon: lock-closed -->
-            <svg class="h-5 w-5 text-red-500 group-hover:text-red-400" xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd"
+            <svg
+              class="h-5 w-5 text-red-500 group-hover:text-red-400"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
                 d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
-                clip-rule="evenodd" />
+                clip-rule="evenodd"
+              />
             </svg>
           </span>
           Iniciar Sesión
@@ -49,4 +88,4 @@
       </div>
     </form>
   </div>
-</div>
+</main>

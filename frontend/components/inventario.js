@@ -1,7 +1,7 @@
 import { api } from '../scripts/api.js';
 import { notifications } from './notification.js';
 import { showConfirm } from './confirm-modal.js';
-import { Grid, h } from "https://unpkg.com/gridjs@6.0.6/dist/gridjs.production.es.min.js";
+import { Grid, h } from "/js/vendor/gridjs.production.es.min.js";
 import { CONSTANTS } from '../scripts/constants.js';
 
 /**
@@ -115,7 +115,7 @@ export function init() {
                                         ? h('img', {
                                             className: 'h-10 w-10 rounded-md object-cover',
                                             src: `${api.baseUrl}/${cell.image}`,
-                                            alt: cell.name,
+                                            alt: "", // Redundant alt text fixed
                                             onError: (e) => {
                                                 e.target.style.display = 'none';
                                                 e.target.parentElement.innerHTML = '<svg class="h-10 w-10 text-gray-300" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd" /></svg>';
@@ -166,12 +166,14 @@ export function init() {
                             return h('div', { className: 'flex space-x-2' },
                                 h('button', {
                                     className: 'text-brand-red hover:text-brand-dark',
+                                    'aria-label': 'Editar item de inventario',
                                     onClick: () => openModal(id)
                                 }, h('svg', { className: 'h-5 w-5', xmlns: 'http://www.w3.org/2000/svg', fill: 'none', viewBox: '0 0 24 24', stroke: 'currentColor' },
                                     h('path', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': '2', d: 'M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z' })
                                 )),
                                 h('button', {
                                     className: 'text-red-600 hover:text-red-900',
+                                    'aria-label': 'Eliminar item de inventario',
                                     onClick: () => deleteItem(id)
                                 }, h('svg', { className: 'h-5 w-5', xmlns: 'http://www.w3.org/2000/svg', fill: 'none', viewBox: '0 0 24 24', stroke: 'currentColor' },
                                     h('path', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': '2', d: 'M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16' })
@@ -202,10 +204,25 @@ export function init() {
                 className: {
                     table: 'min-w-full divide-y divide-gray-200',
                     thead: 'bg-gray-50',
-                    th: 'px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider',
-                    td: 'px-6 py-4 whitespace-nowrap text-sm text-gray-500'
+                    th: 'px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider',
+                    td: 'px-6 py-4 whitespace-nowrap text-sm text-gray-700'
                 }
             }).render(gridElement);
+
+            // Fix for WAVE "Redundant title text" via MutationObserver
+            const observer = new MutationObserver((mutations) => {
+                const buttons = gridElement.querySelectorAll('.gridjs-pages button');
+                buttons.forEach(btn => {
+                    if (btn.getAttribute('title')) {
+                        btn.removeAttribute('title');
+                    }
+                });
+            });
+
+            observer.observe(gridElement, {
+                childList: true,
+                subtree: true
+            });
         }
     };
 

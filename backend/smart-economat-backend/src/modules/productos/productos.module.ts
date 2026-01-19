@@ -15,6 +15,7 @@ import { InventarioController } from './controller/inventario.controller';
 import { InventarioService } from './service/inventario.service';
 import { InventarioRepository } from './repository/inventario.repository';
 import { Inventario } from './inventario.entity/inventario.entity';
+import { ImageOptimizationService } from '../../common/services/image-optimization.service';
 
 @Module({
   imports: [
@@ -29,7 +30,8 @@ import { Inventario } from './inventario.entity/inventario.entity';
     ProductoProveedorService,
     ProductoProveedorRepository,
     InventarioService,
-    InventarioRepository
+    InventarioRepository,
+    ImageOptimizationService
   ],
   exports: [ProductosService, ProductoRepository],
 })

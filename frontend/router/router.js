@@ -41,8 +41,8 @@ export function router(config = {}) {
   async function loadScripts(entry = {}) {
     for (const src of (entry.scripts || [])) {
       try {
-
-        const module = await import(`../${src}`);
+        const cacheBuster = `?t=${Date.now()}`;
+        const module = await import(`../${src}${cacheBuster}`);
         if (module && typeof module.init === 'function') {
           module.init();
         }
@@ -87,6 +87,11 @@ export function router(config = {}) {
   async function getTemplate(templatePath) {
     if (templates[templatePath]) {
       return templates[templatePath];
+    }
+    // Check preloaded templates injected by build script
+    if (window.__PRELOADED_TEMPLATES__ && window.__PRELOADED_TEMPLATES__[templatePath]) {
+        templates[templatePath] = window.__PRELOADED_TEMPLATES__[templatePath];
+        return templates[templatePath];
     }
     try {
       const response = await fetch(templatePath);

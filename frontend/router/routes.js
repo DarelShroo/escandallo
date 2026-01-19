@@ -36,7 +36,7 @@ export const routes = {
   inventario: {
     template: 'templates/inventario.html',
     scripts: ['components/inventario.js'],
-    styles: ['https://unpkg.com/gridjs/dist/theme/mermaid.min.css', 'css/inventario/inventario.css'],
+    styles: ['/css/vendor/mermaid.min.css', 'css/inventario/inventario.css'],
     target: 'contentArea',
   },
   proveedores: {
@@ -54,13 +54,13 @@ export const routes = {
   login: {
     template: 'templates/login.html',
     scripts: ['components/login.js'],
-    styles: ['css/login/login.css', 'css/login/media-queries-login.css'],
+    styles: [],
     target: 'main',
   },
   registro: {
     template: 'templates/registro.html',
     scripts: ['components/registro.js'],
-    styles: ['css/login/login.css', 'css/login/media-queries-login.css', 'css/registro/registro.css'],
+    styles: ['css/registro/registro.css'],
     target: 'main',
   },
   recepcion: {

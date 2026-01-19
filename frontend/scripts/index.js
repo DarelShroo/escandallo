@@ -34,4 +34,5 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   App.init();
+  document.documentElement.classList.remove('app-loading');
 });

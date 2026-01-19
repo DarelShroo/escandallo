@@ -1,7 +1,7 @@
 import { api } from '../scripts/api.js';
 import { notifications } from './notification.js';
 import { showConfirm } from './confirm-modal.js';
-import { Grid, h } from "https://unpkg.com/gridjs@6.0.6/dist/gridjs.production.es.min.js";
+import { Grid, h } from "/js/vendor/gridjs.production.es.min.js";
 
 /**
  * Inicializa el componente de Usuarios.
