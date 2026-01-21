@@ -1,5 +1,6 @@
 import { api } from '../scripts/api.js';
 import { notifications } from './notification.js';
+import { accessibilityManager } from '../scripts/accessibility.js';
 
 
 /**
@@ -43,7 +44,7 @@ export async function init() {
         gridElement.innerHTML = '';
 
         // Lazy load Grid.js
-        const { Grid, h } = await import("/js/vendor/gridjs.production.es.min.js");
+        const { Grid, h, html } = await import("/js/vendor/gridjs.production.es.min.js");
 
         // Fix for WAVE "Redundant title text" via MutationObserver
         const observer = new MutationObserver((mutations) => {
@@ -150,8 +151,8 @@ export async function init() {
                     'placeholder': 'Buscar recepciones...'
                 },
                 'pagination': {
-                    'previous': 'Anterior',
-                    'next': 'Siguiente',
+                    'previous': html('<div class="flex items-center justify-center" aria-label="Anterior"><span class="sr-only">Anterior</span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" /></svg></div>'),
+                    'next': html('<div class="flex items-center justify-center" aria-label="Siguiente"><span class="sr-only">Siguiente</span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg></div>'),
                     'showing': 'Mostrando',
                     'results': () => 'resultados'
                 }
@@ -159,8 +160,8 @@ export async function init() {
             className: {
                 table: 'min-w-full divide-y divide-gray-200',
                 thead: 'bg-gray-50',
-                th: 'px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider',
-                td: 'px-6 py-4 whitespace-nowrap text-sm text-gray-700'
+                th: 'px-6 py-3 text-left text-xs font-medium text-gray-900 uppercase tracking-wider',
+                td: 'px-6 py-4 whitespace-nowrap text-sm text-gray-900'
             }
         }).render(gridElement);
     };
@@ -183,17 +184,48 @@ export async function init() {
 
             if (listaPedidosPendientes) {
                 if (pendingPedidos.length === 0) {
-                    listaPedidosPendientes.innerHTML = '<li class="px-4 py-3 text-sm text-gray-500 text-center">No hay pedidos pendientes.</li>';
+                    listaPedidosPendientes.innerHTML = '<li class="px-4 py-3 text-sm text-gray-700 text-center">No hay pedidos pendientes.</li>';
                 } else {
                     listaPedidosPendientes.innerHTML = pendingPedidos.map(p => `
-                        <li class="px-4 py-3 hover:bg-gray-50 cursor-pointer flex justify-between items-center" onclick="window.loadRecepcionForm('${p.id}')">
-                            <div>
+                        <li class="px-4 py-3 hover:bg-gray-50 focus-within:bg-gray-100 flex justify-between items-center border-b border-gray-100 last:border-b-0">
+                            <button
+                                class="flex-1 text-left py-2 focus:outline-none focus:ring-2 focus:ring-brand-red focus:ring-offset-2 rounded px-2"
+                                onclick="window.loadRecepcionForm('${p.id}')"
+                                onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); window.loadRecepcionForm('${p.id}'); }"
+                                aria-label="Seleccionar pedido ${p.id.substring(0, 8)}"
+                                title="Presionar Enter para seleccionar"
+                            >
                                 <span class="block text-sm font-medium text-gray-900">Pedido #${p.id.substring(0, 8)}...</span>
-                                <span class="block text-xs text-gray-500">${p.usuario ? p.usuario.nombre : 'Proveedor desconocido'} - ${new Date(p.fecha_pedido).toLocaleDateString()}</span>
-                            </div>
-                            <span class="text-brand-red font-medium text-sm">Seleccionar &rarr;</span>
+                                <span class="block text-xs text-gray-700">${p.usuario ? p.usuario.nombre : 'Proveedor desconocido'} - ${new Date(p.fecha_pedido).toLocaleDateString()}</span>
+                            </button>
+                            <span class="text-brand-red font-medium text-sm whitespace-nowrap ml-2">Seleccionar &rarr;</span>
                         </li>
                     `).join('');
+
+                    // Add keyboard navigation to buttons
+                    const buttons = listaPedidosPendientes.querySelectorAll('button');
+                    buttons.forEach((button, index) => {
+                        button.addEventListener('keydown', (e) => {
+                            if (e.key === 'ArrowDown' && index < buttons.length - 1) {
+                                e.preventDefault();
+                                buttons[index + 1].focus();
+                            } else if (e.key === 'ArrowUp' && index > 0) {
+                                e.preventDefault();
+                                buttons[index - 1].focus();
+                            } else if (e.key === 'Home') {
+                                e.preventDefault();
+                                buttons[0].focus();
+                            } else if (e.key === 'End') {
+                                e.preventDefault();
+                                buttons[buttons.length - 1].focus();
+                            }
+                        });
+                    });
+
+                    // Focus first button for accessibility
+                    if (buttons.length > 0) {
+                        buttons[0].focus();
+                    }
                 }
             }
         } catch (error) {
@@ -204,6 +236,7 @@ export async function init() {
         }
 
         modalNuevaRecepcion.classList.remove('hidden');
+        accessibilityManager.enableDirectionalNavigation(modalNuevaRecepcion);
     };
 
     const closeModal = () => {
@@ -214,18 +247,23 @@ export async function init() {
 
     // Event Listeners
     if (btnNuevaRecepcion) {
-        btnNuevaRecepcion.addEventListener('click', openModal);
+        // Remove previous listener if possible/needed or just overwrite onclick for safety in this specific architecture
+        // simpler for this legacy codebase without cleanup lifecycle:
+        btnNuevaRecepcion.onclick = openModal;
     }
 
     closeModalBtns.forEach(btn => {
-        btn.addEventListener('click', closeModal);
+        btn.onclick = closeModal;
     });
 
-    window.addEventListener('click', (e) => {
-        if (modalNuevaRecepcion && e.target === modalNuevaRecepcion) {
-            closeModal();
-        }
-    });
+    // Fix: Attach listener to the modal element itself, not window, to avoid leaks
+    if (modalNuevaRecepcion) {
+        modalNuevaRecepcion.onclick = (e) => {
+            if (e.target === modalNuevaRecepcion) {
+                closeModal();
+            }
+        };
+    }
 
     // Resolver Modal Logic
     const modalResolverIncidencia = document.getElementById('modalResolverIncidencia');
@@ -263,6 +301,7 @@ export async function init() {
             // Open modal
             if (modalResolverIncidencia) {
                 modalResolverIncidencia.classList.remove('hidden');
+                accessibilityManager.enableDirectionalNavigation(modalResolverIncidencia);
             }
         } catch (error) {
             console.error('Error loading reception:', error);
@@ -284,13 +323,13 @@ export async function init() {
                     <div class="flex items-center justify-between mb-2">
                         <div class="flex-1">
                             <div class="text-sm font-medium text-gray-900">${producto.nombre}</div>
-                            <div class="text-xs text-gray-500">Pedido: ${cantidadPedida} | Recibido: ${rp.cantidadRecibida}</div>
+                            <div class="text-xs text-gray-700">Pedido: ${cantidadPedida} | Recibido: ${rp.cantidadRecibida}</div>
                         </div>
                         ${diferencia !== 0 ? `<span class="text-xs font-semibold text-red-600">Diferencia: ${diferencia > 0 ? '+' : ''}${diferencia}</span>` : ''}
                     </div>
                     <div class="flex items-center space-x-3">
                         <div class="flex-1">
-                            <label class="block text-xs font-medium text-gray-700 mb-1">Nueva Cantidad</label>
+                            <label class="block text-xs font-medium text-gray-900 mb-1">Nueva Cantidad</label>
                             <input type="number" 
                                 class="cantidad-resolver w-full border border-gray-300 rounded-md shadow-sm py-1 px-2 text-sm focus:outline-none focus:ring-brand-red focus:border-brand-red"
                                 data-pedido-producto-id="${pp.id}"
@@ -346,14 +385,16 @@ export async function init() {
     }
 
     closeModalResolverBtns.forEach(btn => {
-        btn.addEventListener('click', closeResolverModal);
+        btn.onclick = closeResolverModal;
     });
 
-    window.addEventListener('click', (e) => {
-        if (modalResolverIncidencia && e.target === modalResolverIncidencia) {
-            closeResolverModal();
-        }
-    });
+    if (modalResolverIncidencia) {
+        modalResolverIncidencia.onclick = (e) => {
+            if (e.target === modalResolverIncidencia) {
+                closeResolverModal();
+            }
+        };
+    }
 
     // Search Logic is handled by Grid.js
     const searchInput = document.getElementById('buscarRecepcion');

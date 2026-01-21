@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditoría de Accesibilidad - SmartEconomat</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto; background: #f5f5f5; color: #333; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%); color: white; padding: 40px 20px; margin-bottom: 30px; border-radius: 8px; }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .timestamp { opacity: 0.9; font-size: 0.9em; }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .summary-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center; }
+        .summary-card h3 { color: #d32f2f; font-size: 2em; margin-bottom: 5px; }
+        .pages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .page-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .page-header { padding: 15px; border-bottom: 2px solid #eee; }
+        .page-header h2 { font-size: 1.3em; margin-bottom: 5px; color: #333; }
+        .page-url { font-size: 0.85em; color: #999; }
+        .score { padding: 15px; text-align: center; font-size: 2em; font-weight: bold; }
+        .score.excellent { background: #c8e6c9; color: #2e7d32; }
+        .score.good { background: #fff9c4; color: #f57f17; }
+        .score.poor { background: #ffcdd2; color: #c62828; }
+        .screenshot { width: 100%; background: #f5f5f5; aspect-ratio: 16/9; overflow: hidden; }
+        .screenshot img { width: 100%; height: 100%; object-fit: cover; }
+        .page-content { padding: 15px; }
+        .issue-list { background: #ffebee; border-left: 4px solid #d32f2f; padding: 10px; border-radius: 4px; font-size: 0.9em; margin-bottom: 10px; }
+        .issue-list li { margin-left: 20px; color: #c62828; }
+        .warning-list { background: #fff3e0; border-left: 4px solid #f57f17; padding: 10px; border-radius: 4px; font-size: 0.9em; }
+        .warning-list li { margin-left: 20px; color: #e65100; }
+        .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid #eee; margin-top: 10px; font-size: 0.9em; }
+        footer { text-align: center; padding: 20px; color: #999; border-top: 1px solid #eee; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Auditoría de Accesibilidad</h1>
+            <p>SmartEconomat - WCAG 2.1 Análisis con Autenticación</p>
+            <p class="timestamp">Generado: 20/01/2026 10:42:56</p>
+        </header>
+        
+        <div class="summary">
+            <div class="summary-card">
+                <h3>9/9</h3>
+                <p>Páginas analizadas</p>
+            </div>
+            <div class="summary-card">
+                <h3>93</h3>
+                <p>Score promedio</p>
+            </div>
+            <div class="summary-card">
+                <h3>2</h3>
+                <p>Problemas encontrados</p>
+            </div>
+            <div class="summary-card">
+                <h3>18</h3>
+                <p>Advertencias</p>
+            </div>
+        </div>
+        
+        <div class="pages-grid">
+
+            <div class="page-card">
+                <div class="page-header">
+                    <h2>dashboard</h2>
+                    <div class="page-url">http://localhost:8081/dashboard</div>
+                </div>
+                <div class="score excellent">95<span style="font-size: 0.6em; margin-left: 5px;">/100</span></div>
+                <div class="screenshot"><img src="screenshots/dashboard_screenshot.png" alt="Captura de dashboard"></div>
+                <div class="page-content">
+                    
+                    <div><strong>⚠️ Advertencias (2):</strong><ul class="warning-list"><li>2 botones sin etiqueta</li><li>Botones sin manejo de teclado</li></ul></div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <div class="page-header">
+                    <h2>productos</h2>
+                    <div class="page-url">http://localhost:8081/productos</div>
+                </div>
+                <div class="score excellent">85<span style="font-size: 0.6em; margin-left: 5px;">/100</span></div>
+                <div class="screenshot"><img src="screenshots/productos_screenshot.png" alt="Captura de productos"></div>
+                <div class="page-content">
+                    <div><strong>❌ Problemas (1):</strong><ul class="issue-list"><li>10 imágenes sin alt</li></ul></div>
+                    <div><strong>⚠️ Advertencias (2):</strong><ul class="warning-list"><li>8 botones sin etiqueta</li><li>Botones sin manejo de teclado</li></ul></div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <div class="page-header">
+                    <h2>recepcion</h2>
+                    <div class="page-url">http://localhost:8081/recepcion</div>
+                </div>
+                <div class="score excellent">95<span style="font-size: 0.6em; margin-left: 5px;">/100</span></div>
+                <div class="screenshot"><img src="screenshots/recepcion_screenshot.png" alt="Captura de recepcion"></div>
+                <div class="page-content">
+                    
+                    <div><strong>⚠️ Advertencias (2):</strong><ul class="warning-list"><li>6 botones sin etiqueta</li><li>Botones sin manejo de teclado</li></ul></div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <div class="page-header">
+                    <h2>inventario</h2>
+                    <div class="page-url">http://localhost:8081/inventario</div>
+                </div>
+                <div class="score excellent">91<span style="font-size: 0.6em; margin-left: 5px;">/100</span></div>
+                <div class="screenshot"><img src="screenshots/inventario_screenshot.png" alt="Captura de inventario"></div>
+                <div class="page-content">
+                    <div><strong>❌ Problemas (1):</strong><ul class="issue-list"><li>2 imágenes sin alt</li></ul></div>
+                    <div><strong>⚠️ Advertencias (2):</strong><ul class="warning-list"><li>7 botones sin etiqueta</li><li>Botones sin manejo de teclado</li></ul></div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <div class="page-header">
+                    <h2>pedidos</h2>
+                    <div class="page-url">http://localhost:8081/pedidos</div>
+                </div>
+                <div class="score excellent">95<span style="font-size: 0.6em; margin-left: 5px;">/100</span></div>
+                <div class="screenshot"><img src="screenshots/pedidos_screenshot.png" alt="Captura de pedidos"></div>
+                <div class="page-content">
+                    
+                    <div><strong>⚠️ Advertencias (2):</strong><ul class="warning-list"><li>5 botones sin etiqueta</li><li>Botones sin manejo de teclado</li></ul></div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <div class="page-header">
+                    <h2>proveedores</h2>
+                    <div class="page-url">http://localhost:8081/proveedores</div>
+                </div>
+                <div class="score excellent">95<span style="font-size: 0.6em; margin-left: 5px;">/100</span></div>
+                <div class="screenshot"><img src="screenshots/proveedores_screenshot.png" alt="Captura de proveedores"></div>
+                <div class="page-content">
+                    
+                    <div><strong>⚠️ Advertencias (2):</strong><ul class="warning-list"><li>4 botones sin etiqueta</li><li>Botones sin manejo de teclado</li></ul></div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <div class="page-header">
+                    <h2>usuarios</h2>
+                    <div class="page-url">http://localhost:8081/usuarios</div>
+                </div>
+                <div class="score excellent">95<span style="font-size: 0.6em; margin-left: 5px;">/100</span></div>
+                <div class="screenshot"><img src="screenshots/usuarios_screenshot.png" alt="Captura de usuarios"></div>
+                <div class="page-content">
+                    
+                    <div><strong>⚠️ Advertencias (2):</strong><ul class="warning-list"><li>2 botones sin etiqueta</li><li>Botones sin manejo de teclado</li></ul></div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <div class="page-header">
+                    <h2>recetas</h2>
+                    <div class="page-url">http://localhost:8081/recetas</div>
+                </div>
+                <div class="score excellent">95<span style="font-size: 0.6em; margin-left: 5px;">/100</span></div>
+                <div class="screenshot"><img src="screenshots/recetas_screenshot.png" alt="Captura de recetas"></div>
+                <div class="page-content">
+                    
+                    <div><strong>⚠️ Advertencias (2):</strong><ul class="warning-list"><li>5 botones sin etiqueta</li><li>Botones sin manejo de teclado</li></ul></div>
+                </div>
+            </div>
+
+            <div class="page-card">
+                <div class="page-header">
+                    <h2>incidencias</h2>
+                    <div class="page-url">http://localhost:8081/incidencias</div>
+                </div>
+                <div class="score excellent">95<span style="font-size: 0.6em; margin-left: 5px;">/100</span></div>
+                <div class="screenshot"><img src="screenshots/incidencias_screenshot.png" alt="Captura de incidencias"></div>
+                <div class="page-content">
+                    
+                    <div><strong>⚠️ Advertencias (2):</strong><ul class="warning-list"><li>9 botones sin etiqueta</li><li>Botones sin manejo de teclado</li></ul></div>
+                </div>
+            </div>
+
+        </div>
+        
+        <footer>
+            <p>📊 Auditoría realizada con Orca y Selenium</p>
+            <p>📋 Cumplimiento WCAG 2.1 - Nivel AA</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -116,7 +116,7 @@
 .modal {
   display: none;
   position: fixed;
-  z-index: 1000;
+  z-index: 1001;
   left: 0;
   top: 0;
   width: 100%;
@@ -128,7 +128,7 @@
 
 .modal-content {
   background-color: white;
-  padding: 2rem;
+  padding: 2.5rem;
   border-radius: 8px;
   width: 90%;
   max-width: 600px;
@@ -139,6 +139,7 @@
 
 .form-group {
   margin-bottom: 1.25rem;
+  padding: 0 5px;
 }
 
 .form-group label {
@@ -157,6 +158,13 @@
   border-radius: 4px;
   font-size: 1rem;
   box-sizing: border-box;
+  color: #1f1f1f;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #3b3b3b;
+  opacity: 1;
 }
 
 .form-group input:focus,

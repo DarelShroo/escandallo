@@ -1,0 +1,558 @@
+/**
+ * Estilos de accesibilidad
+ * Garantiza que el focus sea visible y el contraste sea suficiente
+ */
+
+/* ============================================
+   FOCUS VISIBLE - CUMPLE CON WCAG AA
+   ============================================ */
+
+/* Focus para botones */
+button:focus-visible,
+button:focus {
+  outline: 3px solid #4f46e5;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+/* Focus para enlaces */
+a:focus-visible,
+a:focus {
+  outline: 3px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+/* Focus para inputs */
+input:focus-visible,
+input:focus,
+textarea:focus-visible,
+textarea:focus,
+select:focus-visible,
+select:focus {
+  outline: 3px solid #4f46e5;
+  outline-offset: 2px;
+  box-shadow: inset 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Focus para elementos con tabindex */
+[tabindex]:focus-visible,
+[tabindex]:focus {
+  outline: 3px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+/* Focus para elementos con role button */
+[role="button"]:focus-visible,
+[role="button"]:focus,
+[role="menuitem"]:focus-visible,
+[role="menuitem"]:focus,
+[role="tab"]:focus-visible,
+[role="tab"]:focus,
+[role="option"]:focus-visible,
+[role="option"]:focus {
+  outline: 3px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+/* ============================================
+   SKIP LINKS - ACCESIBILIDAD RÁPIDA
+   ============================================ */
+
+.skip-link {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  z-index: 999;
+  background-color: #000;
+  color: #fff;
+  padding: 10px 15px;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  outline: none;
+}
+
+/* ============================================
+   MODO CONTRASTE ALTO - WCAG AAA
+   ============================================ */
+
+@media (prefers-contrast: more) {
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible,
+  [role="button"]:focus-visible,
+  [role="menuitem"]:focus-visible,
+  [role="tab"]:focus-visible,
+  [role="option"]:focus-visible {
+    outline: 4px solid #000;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* ============================================
+   MODO OSCURO
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+  button:focus-visible,
+  button:focus,
+  a:focus-visible,
+  a:focus,
+  input:focus-visible,
+  input:focus,
+  textarea:focus-visible,
+  textarea:focus,
+  select:focus-visible,
+  select:focus,
+  [tabindex]:focus-visible,
+  [tabindex]:focus,
+  [role="button"]:focus-visible,
+  [role="button"]:focus,
+  [role="menuitem"]:focus-visible,
+  [role="menuitem"]:focus,
+  [role="tab"]:focus-visible,
+  [role="tab"]:focus,
+  [role="option"]:focus-visible,
+  [role="option"]:focus {
+    outline-color: #818cf8;
+  }
+}
+
+/* ============================================
+   ACCESIBILIDAD DE FORMULARIOS
+   ============================================ */
+
+.required-marker {
+  color: #dc2626;
+  font-weight: bold;
+  margin-left: 4px;
+}
+
+.required-marker::before {
+  content: "(requerido)";
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+@media (prefers-color-scheme: dark) {
+  label {
+    color: #f3f4f6;
+  }
+}
+
+/* Campos de entrada con error */
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"],
+.input-error {
+  border-color: #dc2626 !important;
+  background-color: rgba(220, 38, 38, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  input[aria-invalid="true"],
+  textarea[aria-invalid="true"],
+  select[aria-invalid="true"],
+  .input-error {
+    background-color: rgba(220, 38, 38, 0.1);
+  }
+}
+
+/* Mensajes de error */
+.error-message {
+  color: #dc2626;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background-color: rgba(220, 38, 38, 0.1);
+  border-left: 3px solid #dc2626;
+  border-radius: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .error-message {
+    color: #fca5a5;
+    background-color: rgba(220, 38, 38, 0.2);
+    border-left-color: #fca5a5;
+  }
+}
+
+/* Textos de ayuda */
+.help-text,
+.form-text {
+  font-size: 0.875rem;
+  color: #374151;
+  margin-top: 0.25rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .help-text,
+  .form-text {
+    color: #9ca3af;
+  }
+}
+
+/* ============================================
+   ACCESIBILIDAD DE TABLAS
+   ============================================ */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+table thead {
+  background-color: #f3f4f6;
+}
+
+@media (prefers-color-scheme: dark) {
+  table thead {
+    background-color: #374151;
+  }
+}
+
+table th,
+table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #d1d5db;
+}
+
+@media (prefers-color-scheme: dark) {
+  table th,
+  table td {
+    border-bottom-color: #4b5563;
+  }
+}
+
+table th {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+@media (prefers-color-scheme: dark) {
+  table th {
+    color: #f3f4f6;
+  }
+}
+
+/* Celdas con acciones */
+.action-cell button,
+.action-cell a {
+  padding: 0.5rem 1rem;
+  margin: 0 0.25rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.action-cell button:focus-visible,
+.action-cell a:focus-visible {
+  transform: scale(1.05);
+}
+
+/* ============================================
+   ACCESIBILIDAD DE MODALES/DIÁLOGOS
+   ============================================ */
+
+/* Estilos para el contenido del modal (elemento blanco) */
+.modal-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10000;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+/* Los estilos de overlay y centrado están en modal.css */
+
+@media (prefers-color-scheme: dark) {
+  [role="dialog"],
+  .modal {
+    background-color: #1f2937;
+    color: #f3f4f6;
+  }
+}
+
+[role="dialog"] .close-button,
+[role="dialog"] .cerrar,
+.modal .close-button,
+.modal .cerrar {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+}
+
+[role="dialog"] .close-button:hover,
+[role="dialog"] .cerrar:hover,
+.modal .close-button:hover,
+.modal .cerrar:hover {
+  background-color: #f3f4f6;
+}
+
+@media (prefers-color-scheme: dark) {
+  [role="dialog"] .close-button:hover,
+  [role="dialog"] .cerrar:hover,
+  .modal .close-button:hover,
+  .modal .cerrar:hover {
+    background-color: #374151;
+  }
+}
+
+[role="dialog"] .close-button:focus-visible,
+[role="dialog"] .cerrar:focus-visible,
+.modal .close-button:focus-visible,
+.modal .cerrar:focus-visible {
+  outline: 3px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+/* Backdrop para modales */
+[role="dialog"]::backdrop,
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+/* ============================================
+   ACCESIBILIDAD DE NAVEGACIÓN
+   ============================================ */
+
+[role="navigation"] {
+  padding: 1rem 0;
+}
+
+[role="menuitem"] {
+  display: block;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+[role="menuitem"]:hover {
+  background-color: #f3f4f6;
+}
+
+@media (prefers-color-scheme: dark) {
+  [role="menuitem"]:hover {
+    background-color: #374151;
+  }
+}
+
+[role="menuitem"][aria-current="page"],
+[role="menuitem"][aria-current="true"] {
+  font-weight: 600;
+  background-color: #eef2ff;
+  border-left: 4px solid #4f46e5;
+  padding-left: calc(1rem - 4px);
+}
+
+@media (prefers-color-scheme: dark) {
+  [role="menuitem"][aria-current="page"],
+  [role="menuitem"][aria-current="true"] {
+    background-color: rgba(79, 70, 229, 0.1);
+    border-left-color: #818cf8;
+  }
+}
+
+/* ============================================
+   ACCESIBILIDAD DE NOTIFICACIONES
+   ============================================ */
+
+[role="alert"],
+[aria-live="polite"],
+[aria-live="assertive"] {
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+[role="alert"] {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-left: 4px solid #dc2626;
+}
+
+@media (prefers-color-scheme: dark) {
+  [role="alert"] {
+    background-color: rgba(220, 38, 38, 0.2);
+    color: #fca5a5;
+    border-left-color: #f87171;
+  }
+}
+
+/* ============================================
+   SOPORTE PARA LECTORES DE PANTALLA
+   ============================================ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Accesibilidad para texto oculto que es anunciado */
+#accessibility-announcements {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ============================================
+   REDUCIR MOVIMIENTO
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   SOPORTE PARA DICCIÓN POR VOZ
+   ============================================ */
+
+/* Permitir que los comandos de voz accedan a todos los elementos interactivos */
+button,
+a,
+input,
+textarea,
+select,
+[role="button"],
+[role="menuitem"],
+[tabindex]:not([tabindex="-1"]) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Permitir texto seleccionable en párrafos y celdas */
+p,
+li,
+td,
+th {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* ============================================
+   IMPRESIÓN ACCESIBLE
+   ============================================ */
+
+@media print {
+  /* Ocultar elementos no imprimibles */
+  [role="navigation"],
+  .menu-toggle,
+  .close-button,
+  .cerrar,
+  button:not([data-print="show"]) {
+    display: none !important;
+  }
+
+  /* Asegurar contraste en impresión */
+  body {
+    color: #000;
+    background-color: #fff;
+  }
+
+  /* Mostrar URLs de enlaces en impresión */
+  a[href]::after {
+    content: " (" attr(href) ")";
+    color: #666;
+    font-size: 0.875rem;
+  }
+
+  /* Evitar saltos de página en tablas */
+  table {
+    page-break-inside: avoid;
+  }
+
+  tr {
+    page-break-inside: avoid;
+  }
+}
+
+/* ============================================
+   CONTRASTE DE TEXTO EN INPUTS Y FORMULARIOS
+   ============================================ */
+
+/* Asegurar contraste de texto oscuro en todos los inputs */
+input,
+textarea,
+select {
+  color: #1f1f1f;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #3b3b3b;
+  opacity: 1;
+}
+
+/* En modales específicamente */
+.modal input,
+.modal textarea,
+.modal select {
+  color: #1f1f1f;
+}
+
+.modal input::placeholder,
+.modal textarea::placeholder {
+  color: #3b3b3b;
+}

@@ -1,0 +1,348 @@
+[
+  {
+    "page": "dashboard",
+    "url": "http://localhost:8081/dashboard",
+    "timestamp": "2026-01-20T10:42:26.631571",
+    "screenshot": "dashboard_screenshot.png",
+    "analysis": {
+      "title": "SmartEconomat",
+      "issues": [],
+      "warnings": [
+        "2 botones sin etiqueta",
+        "Botones sin manejo de teclado"
+      ],
+      "score": 95,
+      "elements": {
+        "h1": 1,
+        "h2": 1,
+        "h3": 0,
+        "h4": 0,
+        "h5": 0,
+        "h6": 0,
+        "button": 3,
+        "input": 0,
+        "select": 0,
+        "textarea": 0,
+        "img": 1,
+        "a": 21,
+        "label": 0
+      },
+      "stats": {
+        "headings": 2,
+        "buttons": 3,
+        "form_fields": 0,
+        "images": 1,
+        "links": 21
+      }
+    },
+    "status": "success"
+  },
+  {
+    "page": "productos",
+    "url": "http://localhost:8081/productos",
+    "timestamp": "2026-01-20T10:42:29.934714",
+    "screenshot": "productos_screenshot.png",
+    "analysis": {
+      "title": "SmartEconomat",
+      "issues": [
+        "10 imágenes sin alt"
+      ],
+      "warnings": [
+        "8 botones sin etiqueta",
+        "Botones sin manejo de teclado"
+      ],
+      "score": 85,
+      "elements": {
+        "h1": 1,
+        "h2": 1,
+        "h3": 1,
+        "h4": 0,
+        "h5": 0,
+        "h6": 0,
+        "button": 43,
+        "input": 9,
+        "select": 3,
+        "textarea": 1,
+        "img": 12,
+        "a": 21,
+        "label": 11
+      },
+      "stats": {
+        "headings": 3,
+        "buttons": 43,
+        "form_fields": 13,
+        "images": 12,
+        "links": 21
+      }
+    },
+    "status": "success"
+  },
+  {
+    "page": "recepcion",
+    "url": "http://localhost:8081/recepcion",
+    "timestamp": "2026-01-20T10:42:33.225557",
+    "screenshot": "recepcion_screenshot.png",
+    "analysis": {
+      "title": "SmartEconomat",
+      "issues": [],
+      "warnings": [
+        "6 botones sin etiqueta",
+        "Botones sin manejo de teclado"
+      ],
+      "score": 95,
+      "elements": {
+        "h1": 1,
+        "h2": 2,
+        "h3": 0,
+        "h4": 0,
+        "h5": 0,
+        "h6": 0,
+        "button": 21,
+        "input": 1,
+        "select": 0,
+        "textarea": 1,
+        "img": 1,
+        "a": 21,
+        "label": 1
+      },
+      "stats": {
+        "headings": 3,
+        "buttons": 21,
+        "form_fields": 2,
+        "images": 1,
+        "links": 21
+      }
+    },
+    "status": "success"
+  },
+  {
+    "page": "inventario",
+    "url": "http://localhost:8081/inventario",
+    "timestamp": "2026-01-20T10:42:36.555549",
+    "screenshot": "inventario_screenshot.png",
+    "analysis": {
+      "title": "SmartEconomat",
+      "issues": [
+        "2 imágenes sin alt"
+      ],
+      "warnings": [
+        "7 botones sin etiqueta",
+        "Botones sin manejo de teclado"
+      ],
+      "score": 91,
+      "elements": {
+        "h1": 1,
+        "h2": 2,
+        "h3": 0,
+        "h4": 0,
+        "h5": 0,
+        "h6": 0,
+        "button": 24,
+        "input": 6,
+        "select": 2,
+        "textarea": 0,
+        "img": 3,
+        "a": 21,
+        "label": 6
+      },
+      "stats": {
+        "headings": 3,
+        "buttons": 24,
+        "form_fields": 8,
+        "images": 3,
+        "links": 21
+      }
+    },
+    "status": "success"
+  },
+  {
+    "page": "pedidos",
+    "url": "http://localhost:8081/pedidos",
+    "timestamp": "2026-01-20T10:42:39.830890",
+    "screenshot": "pedidos_screenshot.png",
+    "analysis": {
+      "title": "SmartEconomat",
+      "issues": [],
+      "warnings": [
+        "5 botones sin etiqueta",
+        "Botones sin manejo de teclado"
+      ],
+      "score": 95,
+      "elements": {
+        "h1": 1,
+        "h2": 1,
+        "h3": 0,
+        "h4": 0,
+        "h5": 0,
+        "h6": 0,
+        "button": 27,
+        "input": 3,
+        "select": 1,
+        "textarea": 0,
+        "img": 1,
+        "a": 21,
+        "label": 2
+      },
+      "stats": {
+        "headings": 2,
+        "buttons": 27,
+        "form_fields": 4,
+        "images": 1,
+        "links": 21
+      }
+    },
+    "status": "success"
+  },
+  {
+    "page": "proveedores",
+    "url": "http://localhost:8081/proveedores",
+    "timestamp": "2026-01-20T10:42:43.099219",
+    "screenshot": "proveedores_screenshot.png",
+    "analysis": {
+      "title": "SmartEconomat",
+      "issues": [],
+      "warnings": [
+        "4 botones sin etiqueta",
+        "Botones sin manejo de teclado"
+      ],
+      "score": 95,
+      "elements": {
+        "h1": 1,
+        "h2": 1,
+        "h3": 0,
+        "h4": 0,
+        "h5": 0,
+        "h6": 0,
+        "button": 23,
+        "input": 5,
+        "select": 0,
+        "textarea": 0,
+        "img": 1,
+        "a": 21,
+        "label": 3
+      },
+      "stats": {
+        "headings": 2,
+        "buttons": 23,
+        "form_fields": 5,
+        "images": 1,
+        "links": 21
+      }
+    },
+    "status": "success"
+  },
+  {
+    "page": "usuarios",
+    "url": "http://localhost:8081/usuarios",
+    "timestamp": "2026-01-20T10:42:46.361983",
+    "screenshot": "usuarios_screenshot.png",
+    "analysis": {
+      "title": "SmartEconomat",
+      "issues": [],
+      "warnings": [
+        "2 botones sin etiqueta",
+        "Botones sin manejo de teclado"
+      ],
+      "score": 95,
+      "elements": {
+        "h1": 1,
+        "h2": 1,
+        "h3": 0,
+        "h4": 0,
+        "h5": 0,
+        "h6": 0,
+        "button": 3,
+        "input": 0,
+        "select": 0,
+        "textarea": 0,
+        "img": 1,
+        "a": 21,
+        "label": 0
+      },
+      "stats": {
+        "headings": 2,
+        "buttons": 3,
+        "form_fields": 0,
+        "images": 1,
+        "links": 21
+      }
+    },
+    "status": "success"
+  },
+  {
+    "page": "recetas",
+    "url": "http://localhost:8081/recetas",
+    "timestamp": "2026-01-20T10:42:49.649552",
+    "screenshot": "recetas_screenshot.png",
+    "analysis": {
+      "title": "SmartEconomat",
+      "issues": [],
+      "warnings": [
+        "5 botones sin etiqueta",
+        "Botones sin manejo de teclado"
+      ],
+      "score": 95,
+      "elements": {
+        "h1": 1,
+        "h2": 1,
+        "h3": 1,
+        "h4": 0,
+        "h5": 0,
+        "h6": 0,
+        "button": 17,
+        "input": 4,
+        "select": 2,
+        "textarea": 1,
+        "img": 1,
+        "a": 21,
+        "label": 4
+      },
+      "stats": {
+        "headings": 3,
+        "buttons": 17,
+        "form_fields": 7,
+        "images": 1,
+        "links": 21
+      }
+    },
+    "status": "success"
+  },
+  {
+    "page": "incidencias",
+    "url": "http://localhost:8081/incidencias",
+    "timestamp": "2026-01-20T10:42:52.978827",
+    "screenshot": "incidencias_screenshot.png",
+    "analysis": {
+      "title": "SmartEconomat",
+      "issues": [],
+      "warnings": [
+        "9 botones sin etiqueta",
+        "Botones sin manejo de teclado"
+      ],
+      "score": 95,
+      "elements": {
+        "h1": 1,
+        "h2": 5,
+        "h3": 1,
+        "h4": 0,
+        "h5": 0,
+        "h6": 0,
+        "button": 10,
+        "input": 0,
+        "select": 0,
+        "textarea": 1,
+        "img": 31,
+        "a": 21,
+        "label": 1
+      },
+      "stats": {
+        "headings": 7,
+        "buttons": 10,
+        "form_fields": 1,
+        "images": 31,
+        "links": 21
+      }
+    },
+    "status": "success"
+  }
+]

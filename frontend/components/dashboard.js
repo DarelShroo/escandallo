@@ -43,7 +43,7 @@ export function init() {
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                             </svg>
-                            <p class="mt-2 text-sm text-gray-500">Cargando actividad...</p>
+                            <p class="mt-2 text-sm text-gray-700">Cargando actividad...</p>
                         </div>
                     </li>
                 `;
@@ -64,7 +64,7 @@ export function init() {
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                             </svg>
                             <p class="mt-2 text-sm font-medium text-red-600">Error cargando actividad</p>
-                            <p class="mt-1 text-xs text-gray-500">${error.message}</p>
+                            <p class="mt-1 text-xs text-gray-700">${error.message}</p>
                         </div>
                     </li>
                 `;
@@ -83,7 +83,7 @@ export function init() {
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                         </svg>
                         <p class="mt-4 text-base font-medium text-gray-900">No hay actividad reciente</p>
-                        <p class="mt-1 text-sm text-gray-500">Los movimientos de los usuarios aparecerán aquí</p>
+                        <p class="mt-1 text-sm text-gray-700">Los movimientos de los usuarios aparecerán aquí</p>
                     </div>
                 </li>
             `;
@@ -140,7 +140,7 @@ export function init() {
                                     </span>
                                 </div>
                                 
-                                <div class="mt-2 flex items-center space-x-4 text-sm text-gray-500">
+                                <div class="mt-2 flex items-center space-x-4 text-sm text-gray-700">
                                     <div class="flex items-center">
                                         <svg class="flex-shrink-0 mr-1.5 h-4 w-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
                                             <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />

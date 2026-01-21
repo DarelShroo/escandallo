@@ -32,7 +32,7 @@
   </div>
 
   <div class="flex flex-col">
-    <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+    <div class="-my-2 overflow-x-auto">
       <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
         <div
           class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg"
@@ -69,13 +69,13 @@
           <div class="sm:flex sm:items-start">
             <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
               <h2
-                class="text-lg leading-6 font-medium text-gray-900"
+                class="text-lg leading-6 font-bold text-gray-900"
                 id="modalTitleRecepcion"
               >
                 Seleccionar Pedido Pendiente
               </h2>
               <div class="mt-4">
-                <p class="text-sm text-gray-500 mb-4">
+                <p class="text-sm text-gray-700 mb-4">
                   Selecciona un pedido de la lista para iniciar la recepción.
                 </p>
                 <div
@@ -86,7 +86,7 @@
                     class="divide-y divide-gray-200"
                   >
                     <!-- Pending orders will be loaded here -->
-                    <li class="px-4 py-3 text-sm text-gray-500 text-center">
+                    <li class="px-4 py-3 text-sm text-gray-700 text-center">
                       Cargando pedidos...
                     </li>
                   </ul>
@@ -98,18 +98,19 @@
         <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
           <button
             type="button"
-            class="close-modal-recepcion mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
+            class="close-modal-recepcion mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-900 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
           >
             Cancelar
           </button>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- Modal Resolver Incidencia -->
-    <div
-      id="modalResolverIncidencia"
-      class="fixed inset-0 z-50 overflow-y-auto hidden"
+  <!-- Modal Resolver Incidencia -->
+  <div
+    id="modalResolverIncidencia"
+    class="fixed inset-0 z-50 overflow-y-auto hidden"
       aria-labelledby="modalResolverTitleRecepcion"
       role="dialog"
       aria-modal="true"
@@ -133,13 +134,13 @@
             <div class="sm:flex sm:items-start">
               <div class="mt-3 text-center sm:mt-0 sm:text-left w-full">
                 <h2
-                  class="text-lg leading-6 font-medium text-gray-900"
+                  class="text-lg leading-6 font-bold text-gray-900"
                   id="modalResolverTitleRecepcion"
                 >
                   Resolver Incidencia
                 </h2>
                 <div class="mt-4">
-                  <p class="text-sm text-gray-500 mb-4">
+                  <p class="text-sm text-gray-700 mb-4">
                     Actualiza las cantidades recibidas para resolver la
                     incidencia.
                   </p>
@@ -156,7 +157,7 @@
                   <div class="mt-4">
                     <label
                       for="observacionesResolucion"
-                      class="block text-sm font-medium text-gray-700"
+                      class="block text-sm font-medium text-gray-900"
                       >Observaciones de Resolución</label
                     >
                     <textarea
@@ -180,7 +181,7 @@
             </button>
             <button
               type="button"
-              class="close-modal-resolver mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
+              class="close-modal-resolver mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-900 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"
             >
               Cancelar
             </button>

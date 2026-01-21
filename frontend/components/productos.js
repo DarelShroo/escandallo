@@ -1,7 +1,8 @@
 import { api } from '../scripts/api.js';
 import { notifications } from './notification.js';
+import { accessibilityManager } from '../scripts/accessibility.js';
 import { showConfirm } from './confirm-modal.js';
-import { Grid, h } from "/js/vendor/gridjs.production.es.min.js";
+import { Grid, h, html } from "/js/vendor/gridjs.production.es.min.js";
 import { CONSTANTS } from '../scripts/constants.js';
 
 /**
@@ -176,7 +177,7 @@ export function init() {
                     name: 'Acciones',
                     formatter: (cell, row) => {
                         const id = row.cells[row.cells.length - 1].data;
-                        return h('div', { className: 'flex justify-end space-x-2' },
+                        return h('div', { className: 'flex justify-end space-x-2 actions-group' },
                             h('button', {
                                 className: 'text-brand-red hover:text-brand-dark mr-2',
                                 'aria-label': 'Editar producto',
@@ -208,8 +209,8 @@ export function init() {
                     'placeholder': 'Buscar productos...'
                 },
                 'pagination': {
-                    'previous': 'Anterior',
-                    'next': 'Siguiente',
+                    'previous': html('<div class="flex items-center justify-center" aria-label="Anterior"><span class="sr-only">Anterior</span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" /></svg></div>'),
+                    'next': html('<div class="flex items-center justify-center" aria-label="Siguiente"><span class="sr-only">Siguiente</span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg></div>'),
                     'showing': 'Mostrando',
                     'results': () => 'resultados'
                 }
@@ -217,14 +218,27 @@ export function init() {
             className: {
                 table: 'min-w-full divide-y divide-gray-200',
                 thead: 'bg-gray-50',
-                th: 'px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider',
-                td: 'px-6 py-4 whitespace-nowrap text-sm text-gray-700'
+                th: 'px-6 py-3 text-left text-xs font-medium text-gray-900 uppercase tracking-wider',
+                td: 'px-6 py-4 whitespace-nowrap text-sm text-gray-900'
             }
         }).render(gridElement);
 
-        gridInstance.on('ready', fixPaginationTitles);
+        gridInstance.on('ready', () => {
+            fixPaginationTitles();
+            // Enable horizontal navigation for all action groups
+            setTimeout(() => {
+                document.querySelectorAll('.actions-group').forEach(group => {
+                     accessibilityManager.enableHorizontalKeyNavigation(group);
+                });
+            }, 100);
+        });
         gridInstance.on('component:updated', () => {
-            setTimeout(fixPaginationTitles, 50);
+            setTimeout(() => {
+                fixPaginationTitles();
+                document.querySelectorAll('.actions-group').forEach(group => {
+                     accessibilityManager.enableHorizontalKeyNavigation(group);
+                });
+            }, 50);
         });
     };
 
@@ -288,7 +302,11 @@ export function init() {
         if (imagePreviewContainer) imagePreviewContainer.classList.add('hidden');
         if (imagePreview) imagePreview.src = '';
 
+        // ENSURE MODAL IS VISIBLE - both class and display style
         modalProducto.classList.remove('hidden');
+        accessibilityManager.enableDirectionalNavigation(modalProducto);
+        modalProducto.style.display = 'grid';
+        modalProducto.style.placeItems = 'center';
 
         // Auto-focus barcode search for scanner
         if (!id && searchBarcodeInput) {
@@ -302,6 +320,7 @@ export function init() {
     const closeModal = () => {
         if (modalProducto) {
             modalProducto.classList.add('hidden');
+            modalProducto.style.display = 'none';
             stopScanning(); // Ensure scanner stops when modal closes
         }
     };
@@ -418,7 +437,7 @@ export function init() {
             div.className = 'flex justify-between items-center p-2 border-b border-gray-100 last:border-0';
 
             div.innerHTML = `
-                <span class="text-sm text-gray-700">${pp.proveedor.nombre} - ${pp.precioUnitario || '-'} € (${pp.codigoBarras || 'Sin código'})</span>
+                <span class="text-sm text-gray-900">${pp.proveedor.nombre} - ${pp.precioUnitario || '-'} € (${pp.codigoBarras || 'Sin código'})</span>
                 <button type="button" aria-label="Desvincular proveedor" class="accion eliminar text-red-600 hover:text-red-900" onclick="this.dispatchEvent(new CustomEvent('delete-pp', { bubbles: true, detail: '${pp.id}' }))">
                     <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />

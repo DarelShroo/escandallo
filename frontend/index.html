@@ -25,6 +25,13 @@
     crossorigin
   />
   <link rel="modulepreload" href="/scripts/index.js" />
+  <link rel="modulepreload" href="/scripts/accessibility.js" />
+  <link rel="modulepreload" href="/scripts/form-accessibility.js" />
+  <link rel="modulepreload" href="/scripts/table-accessibility.js" />
+  <link rel="modulepreload" href="/scripts/quick-a11y-check.js" />
+  <link rel="modulepreload" href="/scripts/accessibility-tester.js" />
+  <link rel="modulepreload" href="/scripts/focus-manager.js" />
+  <link rel="modulepreload" href="/scripts/accessibility-tests.js" />
   <link rel="modulepreload" href="/router/router.js" />
   <link rel="modulepreload" href="/components/login.js" />
   <link rel="modulepreload" href="/components/header.js" />
@@ -34,7 +41,14 @@
     name="description"
     content="Panel de control de SmartEconomat para la gestión de productos, inventario y pedidos."
   />
+  <meta name="theme-color" content="#4F46E5" />
   <title>SmartEconomat</title>
+  
+  <!-- Accesibilidad CSS -->
+  <link rel="stylesheet" href="/css/accessibility.css" />
+  <link rel="stylesheet" href="/css/focus-visibility.css" />
+  <link rel="stylesheet" href="/css/paginacion/paginacion.css" />
+  
   <!-- Local Tailwind (Static) -->
   <style>
     /*! tailwindcss v3.4.1 | MIT License | https://tailwindcss.com*/
@@ -219,12 +233,12 @@
     }
     input::-moz-placeholder,
     textarea::-moz-placeholder {
-      color: #9ca3af;
+      color: #4b5563;
       opacity: 1;
     }
     input::placeholder,
     textarea::placeholder {
-      color: #9ca3af;
+      color: #4b5563;
       opacity: 1;
     }
     [role="button"],
@@ -2236,7 +2250,7 @@
       --tw-text-opacity: 1;
       color: rgb(156 163 175 / var(--tw-text-opacity));
     }
-    .text-gray-500 {
+    .text-gray-700 {
       --tw-text-opacity: 1;
       color: rgb(107 114 128 / var(--tw-text-opacity));
     }
@@ -2244,7 +2258,7 @@
       --tw-text-opacity: 1;
       color: rgb(75 85 99 / var(--tw-text-opacity));
     }
-    .text-gray-700 {
+    .text-gray-900 {
       --tw-text-opacity: 1;
       color: rgb(55 65 81 / var(--tw-text-opacity));
     }
@@ -2359,11 +2373,11 @@
     }
     .placeholder-gray-500::-moz-placeholder {
       --tw-placeholder-opacity: 1;
-      color: rgb(107 114 128 / var(--tw-placeholder-opacity));
+      color: rgb(75 85 99 / var(--tw-placeholder-opacity));
     }
     .placeholder-gray-500::placeholder {
       --tw-placeholder-opacity: 1;
-      color: rgb(107 114 128 / var(--tw-placeholder-opacity));
+      color: rgb(75 85 99 / var(--tw-placeholder-opacity));
     }
     .accent-auto {
       accent-color: auto;
@@ -2797,7 +2811,7 @@
       --tw-text-opacity: 1;
       color: rgb(211 47 47 / var(--tw-text-opacity));
     }
-    .hover\:text-gray-500:hover {
+    .hover\:text-gray-700:hover {
       --tw-text-opacity: 1;
       color: rgb(107 114 128 / var(--tw-text-opacity));
     }
@@ -2868,7 +2882,7 @@
     .focus\:ring-offset-2:focus {
       --tw-ring-offset-width: 2px;
     }
-    .group:hover .group-hover\:text-gray-500 {
+    .group:hover .group-hover\:text-gray-700 {
       --tw-text-opacity: 1;
       color: rgb(107 114 128 / var(--tw-text-opacity));
     }
@@ -5122,7 +5136,7 @@
                 <button
                   type="button"
                   id="mobileMenuBtn"
-                  class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-brand-red"
+                  class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-brand-red"
                   aria-controls="mobile-menu"
                   aria-expanded="false"
                 >
@@ -5148,9 +5162,9 @@
                 <!-- Desktop Nav -->
                 <div class="hidden md:ml-6 md:flex md:items-center space-x-4">
                   <button
-                    class="p-1 rounded-full text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red"
+                    class="p-1 rounded-full text-gray-400 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red"
                   >
-                    <span class="sr-only text-gray-700"
+                    <span class="sr-only text-gray-900"
                       >Ver notificaciones</span
                     >
                     <!-- HeroIcon: bell -->
@@ -5204,55 +5218,55 @@
               <a
                 href="#"
                 data-target="dashboard"
-                class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+                class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-gray-900 hover:bg-gray-50"
                 >Dashboard</a
               >
               <a
                 href="#"
                 data-target="productos"
-                class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+                class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-gray-900 hover:bg-gray-50"
                 >Productos</a
               >
               <a
                 href="#"
                 data-target="pedidos"
-                class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+                class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-gray-900 hover:bg-gray-50"
                 >Pedidos</a
               >
               <a
                 href="#"
                 data-target="recepcion"
-                class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+                class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-gray-900 hover:bg-gray-50"
                 >Recepción</a
               >
               <a
                 href="#"
                 data-target="recetas"
-                class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+                class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-gray-900 hover:bg-gray-50"
                 >Recetas</a
               >
               <a
                 href="#"
                 data-target="inventario"
-                class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+                class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-gray-900 hover:bg-gray-50"
                 >Inventario</a
               >
               <a
                 href="#"
                 data-target="proveedores"
-                class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+                class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-gray-900 hover:bg-gray-50"
                 >Proveedores</a
               >
               <a
                 href="#"
                 data-target="usuarios"
-                class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+                class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-gray-900 hover:bg-gray-50"
                 >Usuarios</a
               >
               <a
                 href="#"
                 data-target="perfil"
-                class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+                class="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:text-gray-900 hover:bg-gray-50"
                 >Perfil</a
               >
               <a
@@ -5292,7 +5306,7 @@
                 <div>
                   <label
                     for="usuario"
-                    class="block text-sm font-medium text-gray-700 mb-1"
+                    class="block text-sm font-medium text-gray-900 mb-1"
                     >Usuario</label
                   >
                   <input
@@ -5308,7 +5322,7 @@
                 <div>
                   <label
                     for="password"
-                    class="block text-sm font-medium text-gray-700 mb-1"
+                    class="block text-sm font-medium text-gray-900 mb-1"
                     >Contraseña</label
                   >
                   <input
@@ -5368,12 +5382,15 @@
       <div id="footer">
         <footer class="bg-white border-t border-gray-200 mt-auto">
           <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-            <p class="text-center text-sm text-gray-500">
+            <p class="text-center text-sm text-gray-700">
               &copy; 2025 SmartEconomat. Todos los derechos reservados.
             </p>
           </div>
         </footer>
-      </div>
-    </div>
-  </body>
+  <script type="module">
+    // Importar verificación de accesibilidad
+    import('./scripts/quick-a11y-check.js');
+    import('./scripts/index.js');
+  </script>
+</body>
 </html>

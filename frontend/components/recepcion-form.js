@@ -33,13 +33,13 @@ export async function init() {
             tbody.innerHTML = pedido.pedidoProductos.map(pp => `
                 <tr data-id="${pp.id}">
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${pp.productoProveedor?.producto?.nombre || 'Producto desconocido'}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${pp.cantidad}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${pp.cantidad}</td>
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <input type="number" class="input-cantidad-recibida focus:ring-brand-red focus:border-brand-red block w-full sm:text-sm border-gray-300 rounded-md" 
+                        <input type="number" class="input-cantidad-recibida focus:ring-brand-red focus:border-brand-red block w-full sm:text-sm border-gray-300 rounded-md text-gray-900" 
                                value="${pp.cantidad}" min="0" max="${pp.cantidad}" step="0.01">
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <input type="text" class="input-observaciones focus:ring-brand-red focus:border-brand-red block w-full sm:text-sm border-gray-300 rounded-md" placeholder="Observaciones">
+                        <input type="text" class="input-observaciones focus:ring-brand-red focus:border-brand-red block w-full sm:text-sm border-gray-300 rounded-md text-gray-900" placeholder="Observaciones">
                     </td>
                 </tr>
             `).join('');

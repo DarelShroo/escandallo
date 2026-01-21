@@ -1,22 +1,26 @@
-/* PAGINACIÓN */
-.paginacion {
-  margin-top: 1rem;
-  text-align: center;
+/* Fix for Grid.js pagination layout */
+.gridjs-footer {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 1rem !important;
+  background-color: white;
+  border-top: 1px solid #e5e7eb;
 }
 
-.paginacion a,
-.paginacion span {
-  margin: 0 0.3rem;
-  text-decoration: none;
-  color: var(--color-texto);
+.gridjs-pagination {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
 }
 
-.paginacion a.active {
-  font-weight: bold;
-  color: var(--color-principal);
+.gridjs-summary {
+  margin-right: auto !important;
+  float: none !important; /* Override default Grid.js float */
 }
 
-.paginacion a.disabled {
-  color: #aaa;
-  pointer-events: none;
+.gridjs-pages {
+  margin-left: auto !important;
+  float: none !important; /* Override default Grid.js float */
 }

@@ -1,7 +1,8 @@
 import { api } from '../scripts/api.js';
 import { notifications } from './notification.js';
+import { accessibilityManager } from '../scripts/accessibility.js';
 import { showConfirm } from './confirm-modal.js';
-import { Grid, h } from "/js/vendor/gridjs.production.es.min.js";
+import { Grid, h, html } from "/js/vendor/gridjs.production.es.min.js";
 import { CONSTANTS } from '../scripts/constants.js';
 
 /**
@@ -195,8 +196,8 @@ export function init() {
                         'placeholder': 'Buscar en inventario...'
                     },
                     'pagination': {
-                        'previous': 'Anterior',
-                        'next': 'Siguiente',
+                        'previous': html('<div class="flex items-center justify-center" aria-label="Anterior"><span class="sr-only">Anterior</span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" /></svg></div>'),
+                        'next': html('<div class="flex items-center justify-center" aria-label="Siguiente"><span class="sr-only">Siguiente</span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg></div>'),
                         'showing': 'Mostrando',
                         'results': () => 'resultados'
                     }
@@ -204,8 +205,8 @@ export function init() {
                 className: {
                     table: 'min-w-full divide-y divide-gray-200',
                     thead: 'bg-gray-50',
-                    th: 'px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider',
-                    td: 'px-6 py-4 whitespace-nowrap text-sm text-gray-700'
+                    th: 'px-6 py-3 text-left text-xs font-medium text-gray-900 uppercase tracking-wider',
+                    td: 'px-6 py-4 whitespace-nowrap text-sm text-gray-900'
                 }
             }).render(gridElement);
 
@@ -249,6 +250,7 @@ export function init() {
             if (inventarioIdInput) inventarioIdInput.value = '';
         }
         modalInventario.classList.remove('hidden');
+        accessibilityManager.enableDirectionalNavigation(modalInventario);
     };
 
     const closeModal = () => {
@@ -310,15 +312,16 @@ export function init() {
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${item.productoProveedor.producto.nombre}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${item.cantidad_actual}</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    <input type="number" class="input-quick-add focus:ring-brand-red focus:border-brand-red block w-24 sm:text-sm border-gray-300 rounded-md" data-id="${item.id}" placeholder="0" min="0">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${item.cantidad_actual}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                    <input type="number" class="input-quick-add focus:ring-brand-red focus:border-brand-red block w-24 sm:text-sm border-gray-300 rounded-md text-gray-900" data-id="${item.id}" placeholder="0" min="0">
                 </td>
             `;
             tbodyModoRapido.appendChild(tr);
         });
 
         modalModoRapido.classList.remove('hidden');
+        accessibilityManager.enableDirectionalNavigation(modalModoRapido);
     };
 
     const closeQuickMode = () => {

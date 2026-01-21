@@ -57,6 +57,12 @@
     font-size: 1rem;
     transition: border-color 0.3s, box-shadow 0.3s;
     background-color: #f9fafb;
+    color: #1f1f1f;
+}
+
+.campo-form input::placeholder {
+    color: #3b3b3b;
+    opacity: 1;
 }
 
 .campo-form input:focus {

@@ -43,6 +43,13 @@
     border: 1px solid var(--color-borde);
     border-radius: 4px;
     box-sizing: border-box;
+    color: #1f1f1f;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #3b3b3b;
+    opacity: 1;
 }
 
 .modal-actions {

@@ -1,5 +1,6 @@
 import { api } from '../scripts/api.js';
 import { notifications } from './notification.js';
+import { accessibilityManager } from '../scripts/accessibility.js';
 import { showConfirm } from './confirm-modal.js';
 import { CONSTANTS } from '../scripts/constants.js';
 
@@ -76,7 +77,7 @@ export function init() {
         if (!gridElement) return;
 
         // Lazy load Grid.js
-        const { Grid, h } = await import("/js/vendor/gridjs.production.es.min.js");
+        const { Grid, h, html } = await import("/js/vendor/gridjs.production.es.min.js");
 
         const gridData = pedidos.map(pedido => [
             pedido.id.substring(0, 8) + '...',
@@ -162,17 +163,17 @@ export function init() {
                     'placeholder': 'Buscar pedidos...'
                 },
                 'pagination': {
-                    'previous': 'Anterior',
-                    'next': 'Siguiente',
+                    'previous': html('<div class="flex items-center justify-center" aria-label="Anterior"><span class="sr-only">Anterior</span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" /></svg></div>'),
+                    'next': html('<div class="flex items-center justify-center" aria-label="Siguiente"><span class="sr-only">Siguiente</span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg></div>'),
                     'showing': 'Mostrando',
                     'results': () => 'resultados'
                 }
             },
             className: {
                 table: 'min-w-full divide-y divide-gray-200',
-                thead: 'bg-gray-50 text-gray-700', // Darker text
-                th: 'px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider', // Darker text
-                td: 'px-6 py-4 whitespace-nowrap text-sm text-gray-700' // Darker text
+                thead: 'bg-gray-50 text-gray-900', // Darker text
+                th: 'px-6 py-3 text-left text-xs font-medium text-gray-900 uppercase tracking-wider', // Darker text
+                td: 'px-6 py-4 whitespace-nowrap text-sm text-gray-900' // Darker text
             }
         });
 
@@ -219,7 +220,7 @@ export function init() {
                 `).join('')}
             </select>
             <input type="number" class="input-cantidad w-20 block py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-brand-red focus:border-brand-red sm:text-sm" value="1" min="1" required>
-            <span class="subtotal w-24 text-right text-sm text-gray-700">0.00 €</span>
+            <span class="subtotal w-24 text-right text-sm text-gray-900">0.00 €</span>
             <button type="button" class="btn-remove-row text-red-600 hover:text-red-900 font-bold p-2">
                 &times;
             </button>
@@ -259,6 +260,13 @@ export function init() {
     const openModal = () => {
         if (!modalPedido) return;
         modalPedido.classList.remove('hidden');
+        accessibilityManager.enableDirectionalNavigation(modalPedido);
+        
+        // Enforce focus on the first element specifically for this modal
+        setTimeout(() => {
+            if (selectProveedor) selectProveedor.focus();
+        }, 100);
+
         if (formPedido) formPedido.reset();
         if (listaProductosPedido) listaProductosPedido.innerHTML = '';
         if (totalCosteSpan) totalCosteSpan.textContent = '0.00';

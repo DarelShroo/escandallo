@@ -1,5 +1,6 @@
 import { api } from '../scripts/api.js';
 import { notifications } from './notification.js';
+import { accessibilityManager } from '../scripts/accessibility.js';
 
 /**
  * Inicializa el componente de Recetas.
@@ -71,7 +72,7 @@ export function init() {
         const currentRecetas = recetasToDisplay.slice(startIndex, endIndex);
 
         if (currentRecetas.length === 0) {
-            listaRecetas.innerHTML = '<li class="px-4 py-4 sm:px-6 text-center text-gray-500">No hay recetas encontradas</li>';
+            listaRecetas.innerHTML = '<li class="px-4 py-4 sm:px-6 text-center text-gray-700">No hay recetas encontradas</li>';
             renderPagination(0, 0);
             return;
         }
@@ -111,7 +112,7 @@ export function init() {
                   </div>
                   <div class="mt-2 sm:flex sm:justify-between">
                     <div class="sm:flex">
-                      <p class="flex items-center text-sm text-gray-700">
+                      <p class="flex items-center text-sm text-gray-900">
                         <!-- HeroIcon: clock -->
                         <svg class="flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 20 20" fill="currentColor">
@@ -121,7 +122,7 @@ export function init() {
                         </svg>
                         ${receta.tiempo || 'N/A'}
                       </p>
-                      <p class="mt-2 flex items-center text-sm text-gray-700 sm:mt-0 sm:ml-6 truncate max-w-xs">
+                      <p class="mt-2 flex items-center text-sm text-gray-900 sm:mt-0 sm:ml-6 truncate max-w-xs">
                         <!-- HeroIcon: shopping-bag -->
                         <svg class="flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 20 20" fill="currentColor">
@@ -132,7 +133,7 @@ export function init() {
                         ${ingredientesText}
                       </p>
                     </div>
-                    <div class="mt-2 flex items-center text-sm text-gray-500 sm:mt-0">
+                    <div class="mt-2 flex items-center text-sm text-gray-700 sm:mt-0">
                       <button class="text-brand-red hover:text-brand-dark mr-4 btn-editar" data-id="${receta.id}" aria-label="Editar receta">
                         <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -185,7 +186,7 @@ export function init() {
 
         const infoDiv = document.createElement('div');
         infoDiv.innerHTML = `
-            <p class="text-sm text-gray-700">
+            <p class="text-sm text-gray-900">
                 Mostrando <span class="font-medium">${startItem}</span> a <span class="font-medium">${endItem}</span> de <span class="font-medium">${totalItems}</span> resultados
             </p>
         `;
@@ -197,7 +198,7 @@ export function init() {
 
         // Previous
         const prevBtn = document.createElement('button');
-        prevBtn.className = `relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium ${currentPage === 1 ? 'text-gray-300 cursor-not-allowed' : 'text-gray-500 hover:bg-gray-50'}`;
+        prevBtn.className = `relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium ${currentPage === 1 ? 'text-gray-300 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-50'}`;
         prevBtn.innerHTML = `
             <span class="sr-only">Anterior</span>
             <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -216,7 +217,7 @@ export function init() {
         // Page numbers
         for (let i = 1; i <= totalPages; i++) {
             const pageBtn = document.createElement('button');
-            pageBtn.className = `relative inline-flex items-center px-4 py-2 border text-sm font-medium ${currentPage === i ? 'z-10 bg-brand-red border-brand-red text-white' : 'bg-white border-gray-300 text-gray-500 hover:bg-gray-50'}`;
+            pageBtn.className = `relative inline-flex items-center px-4 py-2 border text-sm font-medium ${currentPage === i ? 'z-10 bg-brand-red border-brand-red text-white' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'}`;
             pageBtn.textContent = i;
             pageBtn.onclick = () => {
                 currentPage = i;
@@ -227,7 +228,7 @@ export function init() {
 
         // Next
         const nextBtn = document.createElement('button');
-        nextBtn.className = `relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium ${currentPage === totalPages ? 'text-gray-300 cursor-not-allowed' : 'text-gray-500 hover:bg-gray-50'}`;
+        nextBtn.className = `relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium ${currentPage === totalPages ? 'text-gray-300 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-50'}`;
         nextBtn.innerHTML = `
             <span class="sr-only">Siguiente</span>
             <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -351,6 +352,11 @@ export function init() {
             addIngredientRow();
         }
         modalReceta.classList.remove('hidden');
+        accessibilityManager.enableDirectionalNavigation(modalReceta);
+        
+        setTimeout(() => {
+            if (nombreInput) nombreInput.focus();
+        }, 100);
     };
 
     const closeModal = () => {

@@ -1,84 +1,133 @@
 <div class="space-y-6">
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between space-y-4 sm:space-y-0">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-2 sm:space-y-0 sm:space-x-4 w-full">
-            <button
-                class="inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red"
-                id="btn-volver-lista">
-                <!-- HeroIcon: arrow-left -->
-                <svg class="-ml-0.5 mr-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                    stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                </svg>
-                Volver
-            </button>
-            <h2 class="text-2xl font-bold text-gray-900">Recibir Pedido #<span id="pedido-id-display"></span></h2>
+  <div
+    class="flex flex-col sm:flex-row items-start sm:items-center justify-between space-y-4 sm:space-y-0"
+  >
+    <div
+      class="flex flex-col sm:flex-row items-start sm:items-center space-y-2 sm:space-y-0 sm:space-x-4 w-full"
+    >
+      <button
+        class="inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-900 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red"
+        id="btn-volver-lista"
+      >
+        <!-- HeroIcon: arrow-left -->
+        <svg
+          class="-ml-0.5 mr-2 h-4 w-4"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 19l-7-7m0 0l7-7m-7 7h18"
+          />
+        </svg>
+        Volver
+      </button>
+      <h2 class="text-2xl font-bold text-gray-900">
+        Recibir Pedido #<span id="pedido-id-display"></span>
+      </h2>
+    </div>
+  </div>
+
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+    <div class="px-4 py-5 sm:px-6">
+      <h3 class="text-lg leading-6 font-bold text-black">
+        Información del Pedido
+      </h3>
+    </div>
+    <div class="border-t border-gray-200 px-4 py-5 sm:p-0">
+      <dl class="sm:divide-y sm:divide-gray-200">
+        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-700">Proveedor</dt>
+          <dd
+            class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"
+            id="proveedor-nombre"
+          ></dd>
         </div>
+        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-700">Fecha Pedido</dt>
+          <dd
+            class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"
+            id="fecha-pedido"
+          ></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <form id="form-recepcion" class="space-y-6">
+    <div class="flex flex-col">
+      <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+        <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
+          <div
+            class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg"
+          >
+            <table
+              class="min-w-full divide-y divide-gray-200"
+              id="tabla-productos-recepcion"
+            >
+              <thead class="bg-gray-50">
+                <tr>
+                  <th
+                    scope="col"
+                    class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider"
+                  >
+                    Producto
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider"
+                  >
+                    Cantidad Solicitada
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider"
+                  >
+                    Cantidad Recibida
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider"
+                  >
+                    Observaciones
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-gray-200">
+                <!-- Products will be loaded here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg">
-        <div class="px-4 py-5 sm:px-6">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Información del Pedido</h3>
-        </div>
-        <div class="border-t border-gray-200 px-4 py-5 sm:p-0">
-            <dl class="sm:divide-y sm:divide-gray-200">
-                <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-                    <dt class="text-sm font-medium text-gray-500">Proveedor</dt>
-                    <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2" id="proveedor-nombre"></dd>
-                </div>
-                <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-                    <dt class="text-sm font-medium text-gray-500">Fecha Pedido</dt>
-                    <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2" id="fecha-pedido"></dd>
-                </div>
-            </dl>
-        </div>
+    <div>
+      <label
+        for="observaciones-generales"
+        class="block text-sm font-medium text-gray-900"
+        >Observaciones Generales</label
+      >
+      <div class="mt-1">
+        <textarea
+          id="observaciones-generales"
+          rows="3"
+          class="shadow-sm focus:ring-brand-red focus:border-brand-red block w-full sm:text-sm border-gray-300 rounded-md text-gray-900"
+        ></textarea>
+      </div>
     </div>
 
-    <form id="form-recepcion" class="space-y-6">
-        <div class="flex flex-col">
-            <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
-                <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
-                    <div class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
-                        <table class="min-w-full divide-y divide-gray-200" id="tabla-productos-recepcion">
-                            <thead class="bg-gray-50">
-                                <tr>
-                                    <th scope="col"
-                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Producto</th>
-                                    <th scope="col"
-                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Cantidad Solicitada</th>
-                                    <th scope="col"
-                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Cantidad Recibida</th>
-                                    <th scope="col"
-                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Observaciones</th>
-                                </tr>
-                            </thead>
-                            <tbody class="bg-white divide-y divide-gray-200">
-                                <!-- Products will be loaded here -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div>
-            <label for="observaciones-generales" class="block text-sm font-medium text-gray-700">Observaciones
-                Generales</label>
-            <div class="mt-1">
-                <textarea id="observaciones-generales" rows="3"
-                    class="shadow-sm focus:ring-brand-red focus:border-brand-red block w-full sm:text-sm border-gray-300 rounded-md"></textarea>
-            </div>
-        </div>
-
-        <div class="flex justify-end">
-            <button type="submit"
-                class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-brand-red hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red">
-                Finalizar Recepción
-            </button>
-        </div>
-    </form>
+    <div class="flex justify-end">
+      <button
+        type="submit"
+        class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-brand-red hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red"
+      >
+        Finalizar Recepción
+      </button>
+    </div>
+  </form>
 </div>
