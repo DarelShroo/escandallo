@@ -102,11 +102,70 @@
 }
 
 .modal-content h2 {
-  margin-bottom: 1.5rem;
-  color: var(--color-principal);
-  padding: 0 5px;
-  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+  color: #000000;
+  padding: 0.5rem;
+  font-size: 1.5rem; /* 24px - Tamaño estándar */
   font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Estilos para h2 en todos los modales - Consistencia total */
+[role="dialog"] h2,
+.modal h2,
+#modalProducto h2,
+#modalPedido h2,
+#modalProveedor h2,
+#modalReceta h2,
+#modalIncidencia h2,
+#modalInventario h2,
+#modalUsuario h2 {
+  color: #000000 !important;
+  font-size: 1.5rem !important; /* 24px */
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  margin-bottom: 0.5rem !important;
+  padding: 0.5rem !important;
+  text-align: left !important;
+}
+
+/* Eliminar bordes debajo de títulos de modales */
+[role="dialog"] > div > div:first-child,
+.modal > div > div:first-child,
+#modalProducto > div > div:first-child,
+#modalPedido .bg-white.px-4:first-child,
+#modalProveedor .bg-white.px-4:first-child,
+#modalReceta .bg-white.px-4:first-child,
+#modalInventario .bg-white.px-4:first-child,
+#modalModoRapido .bg-white.px-4:first-child,
+#modalUsuario .bg-white.px-4:first-child {
+  border-bottom: none !important;
+}
+
+/* Ancho estándar para todos los modales */
+[role="dialog"] > div,
+.modal > div,
+#modalProducto > div,
+#modalPedido > div > div > div,
+#modalProveedor > div > div > div,
+#modalReceta > div > div > div,
+#modalInventario > div > div > div,
+#modalModoRapido > div > div > div,
+#modalUsuario > div > div > div {
+  max-width: 512px !important; /* max-w-lg */
+}
+
+/* Reducir espacio entre título y contenido en todos los modales */
+[role="dialog"] .overflow-y-auto > div,
+#modalProducto .overflow-y-auto > div,
+#modalPedido .overflow-y-auto > div,
+#modalProveedor .overflow-y-auto > div,
+#modalReceta .overflow-y-auto > div,
+#modalInventario .overflow-y-auto > div,
+#modalModoRapido .overflow-y-auto > div,
+#modalUsuario .overflow-y-auto > div {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
 }
 
 .modal-content label {
@@ -116,21 +175,45 @@
   padding: 0 5px;
 }
 
-.modal-content input {
-  width: 100%;
-  padding: 0.5rem;
-  margin-top: 0.3rem;
-  border: 1px solid var(--color-borde);
-  border-radius: 6px;
-  color: #1f1f1f;
-  margin-left: 5px;
-  margin-right: 5px;
-  width: calc(100% - 10px);
+/* Inputs, textareas y selects - Estilo igual a la barra de búsqueda */
+.modal-content input,
+.modal-content textarea,
+.modal-content select,
+[role="dialog"] input:not([type="checkbox"]):not([type="radio"]),
+[role="dialog"] textarea,
+[role="dialog"] select {
+  width: 100% !important;
+  padding: 0.75rem !important;
+  margin-top: 0.3rem !important;
+  border: 1px solid #d1d5db !important; /* gray-300 - más oscuro */
+  border-radius: 0.5rem !important;
+  background-color: #f9fafb !important; /* gray-50 */
+  color: #1f2937 !important; /* gray-800 */
+  font-size: 0.875rem !important;
+  transition: all 0.2s ease-in-out !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
 }
 
-.modal-content input::placeholder {
-  color: #3b3b3b;
-  opacity: 1;
+/* Focus state - igual que la barra de búsqueda */
+.modal-content input:focus,
+.modal-content textarea:focus,
+.modal-content select:focus,
+[role="dialog"] input:focus:not([type="checkbox"]):not([type="radio"]),
+[role="dialog"] textarea:focus,
+[role="dialog"] select:focus {
+  outline: none !important;
+  background-color: #ffffff !important;
+  border-color: #d32f2f !important; /* brand-red */
+  box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.15) !important;
+}
+
+/* Placeholder styling - más oscuro para mejor visibilidad */
+.modal-content input::placeholder,
+.modal-content textarea::placeholder,
+[role="dialog"] input::placeholder,
+[role="dialog"] textarea::placeholder {
+  color: #374151 !important; /* gray-700 - más oscuro */
+  opacity: 1 !important;
 }
 
 .modal-actions {

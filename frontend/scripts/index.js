@@ -102,9 +102,8 @@ window.initAccessibility = () => {
 };
 
 /**
- * Exponer instancia WCAG Navigation
+ * Accesibilidad global disponible
  */
-window.wcagNavigation = wcagNavigation;
 
 /**
  * Mejora la accesibilidad de los modales
@@ -181,10 +180,8 @@ function improveModalAccessibility() {
               const opener = document.getElementById(openerId);
               if (opener) {
                 opener.focus();
-              } else if (window.wcagNavigation && window.wcagNavigation.lastFocusedElement) {
-                window.wcagNavigation.lastFocusedElement.focus();
-              } else if (window.wcagNavigation) {
-                window.wcagNavigation.recoverFocus();
+              } else if (window.accessibilityManager && window.accessibilityManager.previouslyFocusedElement) {
+                window.accessibilityManager.previouslyFocusedElement.focus();
               }
             }, 100);
           }

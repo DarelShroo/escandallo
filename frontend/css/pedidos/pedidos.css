@@ -1,123 +1,51 @@
-/* SECCIÓN PEDIDOS */
-
-/* TABLA */
-.tabla-pedidos {
+/* Pedidos page specific styles */
+#pedidos {
   width: 100%;
-  border-collapse: collapse;
-  margin-top: 1rem;
+  max-width: 100%;
 }
 
-.tabla-pedidos th,
-.tabla-pedidos td {
-  border-bottom: 1px solid var(--color-borde);
-  padding: 0.75rem;
-  text-align: left;
-  font-size: 0.9rem;
+/* Header layout - ensure button stays on right */
+#pedidos > div:first-child {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 1rem !important;
+  width: 100% !important;
+  padding: 6px !important; /* Espacio justo para que se vea el foco */
 }
 
-.tabla-pedidos thead {
-  background-color: var(--color-gris-claro);
-  font-weight: 600;
+/* Title on left */
+#pedidos h1 {
+  flex: 0 0 auto !important;
 }
 
-/* MODAL & FORMULARIO */
-.form-row {
-  display: flex;
-  gap: 1rem;
+/* Button container on right */
+#pedidos > div:first-child > div:last-child {
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  width: auto !important;
 }
 
-.form-row .form-group {
-  flex: 1;
+/* Ensure button doesn't shrink */
+#btnNuevoPedido {
+  white-space: nowrap !important;
 }
 
-.lista-productos-pedido {
-  border: 1px solid var(--color-borde);
-  border-radius: 4px;
-  padding: 0.5rem;
-  max-height: 200px;
-  overflow-y: auto;
-  margin-bottom: 0.5rem;
-}
+/* Responsive: stack on small screens */
+@media (max-width: 640px) {
+  #pedidos > div:first-child {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    flex-wrap: wrap !important;
+  }
 
-.producto-row {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  margin-bottom: 0.5rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--color-gris-claro);
-}
+  #pedidos > div:first-child > div:last-child {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
 
-.producto-row:last-child {
-  border-bottom: none;
-}
-
-.select-producto {
-  flex: 4;
-  min-width: 250px;
-  padding: 0.6rem;
-  border: 1px solid var(--color-borde);
-  border-radius: 4px;
-  background-color: white;
-  font-size: 1rem;
-}
-
-.input-cantidad {
-  width: 80px;
-  padding: 0.5rem;
-  border: 1px solid var(--color-borde);
-  border-radius: 4px;
-}
-
-.subtotal {
-  width: 80px;
-  text-align: right;
-  font-weight: bold;
-}
-
-.btn-remove-row {
-  background: none;
-  border: none;
-  color: #dc3545;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-/* Reusing generic form styles if possible, or defining specific ones */
-.form-group {
-  margin-bottom: 1rem;
-  text-align: left;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-weight: bold;
-  color: var(--color-texto);
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  padding: 0.5rem;
-  border: 1px solid var(--color-borde);
-  border-radius: 4px;
-  box-sizing: border-box;
-  color: #1f1f1f;
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: #3b3b3b;
-  opacity: 1;
-}
-
-.modal-actions {
-  margin-top: 1.5rem;
-  text-align: right;
-}
-
-.table-container {
-  overflow-x: auto;
+  #btnNuevoPedido {
+    width: 100% !important;
+  }
 }

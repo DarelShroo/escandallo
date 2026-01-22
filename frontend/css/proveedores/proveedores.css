@@ -1,62 +1,52 @@
-/* SECCIÓN PROVEEDORES */
-
-/* TABLA */
-.tabla-proveedores {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 1rem;
+/* Proveedores page specific styles */
+#proveedores {
+  width: 100%;
+  max-width: 100%;
 }
 
-.tabla-proveedores th,
-.tabla-proveedores td {
-    border-bottom: 1px solid var(--color-borde);
-    padding: 0.75rem;
-    text-align: left;
-    font-size: 0.9rem;
+/* Header layout - ensure button stays on right */
+#proveedores > div:first-child {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 1rem !important;
+  width: 100% !important;
+  padding: 6px !important; /* Espacio justo para que se vea el foco */
 }
 
-.tabla-proveedores thead {
-    background-color: var(--color-gris-claro);
-    font-weight: 600;
+/* Title on left */
+#proveedores h1 {
+  flex: 0 0 auto !important;
+  margin-right: auto !important;
 }
 
-/* BOTONES DE ACCIÓN */
-
-/* Estilos específicos para el modal de proveedores */
-.form-group {
-    margin-bottom: 1rem;
-    text-align: left;
+/* Button container on right */
+#proveedores > div:first-child > div:last-child {
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  width: auto !important;
 }
 
-.form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: bold;
-    color: var(--color-texto);
+/* Ensure button doesn't shrink */
+#btnNuevoProveedor {
+  white-space: nowrap !important;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 0.5rem;
-    border: 1px solid var(--color-borde);
-    border-radius: 4px;
-    box-sizing: border-box;
-    color: #1f1f1f;
-}
+/* Responsive: stack on small screens */
+@media (max-width: 640px) {
+  #proveedores > div:first-child {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    flex-wrap: wrap !important;
+  }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: #3b3b3b;
-    opacity: 1;
-}
+  #proveedores > div:first-child > div:last-child {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
 
-.modal-actions {
-    margin-top: 1.5rem;
-    text-align: right;
-}
-
-.table-container {
-    overflow-x: auto;
+  #btnNuevoProveedor {
+    width: 100% !important;
+  }
 }

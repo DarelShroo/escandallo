@@ -116,7 +116,7 @@ export function init() {
                                         ? h('img', {
                                             className: 'h-10 w-10 rounded-md object-cover',
                                             src: `${api.baseUrl}/${cell.image}`,
-                                            alt: "", // Redundant alt text fixed
+                                            alt: `Imagen del producto: ${cell.name}`,
                                             onError: (e) => {
                                                 e.target.style.display = 'none';
                                                 e.target.parentElement.innerHTML = '<svg class="h-10 w-10 text-gray-300" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd" /></svg>';
@@ -186,11 +186,12 @@ export function init() {
                 ],
                 data: data,
                 search: true,
+                sort: true,
                 resizable: true,
+                autoWidth: false, /* Igual que en Productos */
                 pagination: {
                     limit: 10
                 },
-                sort: true,
                 language: {
                     'search': {
                         'placeholder': 'Buscar en inventario...'
@@ -199,7 +200,9 @@ export function init() {
                         'previous': html('<div class="flex items-center justify-center" aria-label="Anterior"><span class="sr-only">Anterior</span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" /></svg></div>'),
                         'next': html('<div class="flex items-center justify-center" aria-label="Siguiente"><span class="sr-only">Siguiente</span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg></div>'),
                         'showing': 'Mostrando',
-                        'results': () => 'resultados'
+                        'results': () => 'resultados',
+                        'to': 'al',
+                        'of': 'de'
                     }
                 },
                 className: {

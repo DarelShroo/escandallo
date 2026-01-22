@@ -1,15 +1,91 @@
-/* Ajustes para la sección Recetas */
-#recetas .activitySection ul li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.8rem 0;
+/* Recetas page specific styles */
+#recetas {
+  width: 100%;
+  max-width: 100%;
 }
 
-#recetas .activitySection ul li .accion {
-  margin-left: 0.5rem;
+/* Header layout - ensure button stays on right */
+#recetas > div:first-child {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 1rem !important;
+  width: 100% !important;
+  padding: 6px !important; /* Espacio justo para que se vea el foco */
 }
 
-#recetas .activitySection ul li:last-child {
-  border-bottom: none;
+/* Title on left */
+#recetas h1 {
+  flex: 0 0 auto !important;
+  margin-right: auto !important;
+}
+
+/* Button container on right */
+#recetas > div:first-child > div:last-child {
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  width: auto !important;
+}
+
+/* Ensure button doesn't shrink */
+#btnNuevaReceta {
+  white-space: nowrap !important;
+}
+
+/* Search bar container - match Grid.js styling */
+#recetas .bg-white.shadow .p-4 {
+  padding: 1rem !important;
+}
+
+/* Search input - match Grid.js styling */
+#buscarReceta {
+  width: 100% !important;
+  max-width: 600px !important;
+  padding: 0.75rem 1.5rem 0.75rem 2.5rem !important;
+  font-size: 1rem !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 0.75rem !important;
+  background-color: #f9fafb !important;
+  transition: all 0.2s ease-in-out !important;
+  color: #1f2937 !important;
+}
+
+#buscarReceta:focus {
+  outline: none !important;
+  background-color: #ffffff !important;
+  border-color: #d32f2f !important;
+  box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.15) !important;
+}
+
+#buscarReceta::placeholder {
+  color: #374151 !important; /* gray-700 - más oscuro */
+}
+
+/* Search icon positioning */
+#recetas .bg-white.shadow .relative .absolute {
+  left: 0 !important;
+  padding-left: 1rem !important;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 640px) {
+  #recetas > div:first-child {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    flex-wrap: wrap !important;
+  }
+
+  #recetas > div:first-child > div:last-child {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  #btnNuevaReceta {
+    width: 100% !important;
+  }
+
+  #buscarReceta {
+    max-width: 100% !important;
+  }
 }

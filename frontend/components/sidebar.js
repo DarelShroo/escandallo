@@ -22,8 +22,6 @@ export function init() {
 }
 
 const initSidebar = () => {
-    const sidebarLinks = document.querySelectorAll('.sidebar ul li a[data-target]');
-
     // Decodificar rol del usuario
     const token = localStorage.getItem('authToken');
     let userRole = null;
@@ -36,18 +34,45 @@ const initSidebar = () => {
             }).join(''));
             const payload = JSON.parse(jsonPayload);
             userRole = payload.rol;
+            console.log('👤 Rol del usuario detectado:', userRole);
         } catch (e) {
             console.error('Error decoding token for role check:', e);
         }
     }
 
-    // Ocultar enlaces según rol
+    // Ocultar enlaces según rol - Buscar con selector más específico
     if (userRole !== 'admin') {
-        const usuariosLink = document.querySelector('.sidebar ul li a[data-target="usuarios"]');
-        if (usuariosLink) {
-            usuariosLink.parentElement.style.display = 'none';
+        // Ocultar en sidebar
+        let usuariosLink = document.querySelector('a[data-target="usuarios"]');
+        let count = 0;
+        
+        // Buscar todos los elementos con data-target="usuarios"
+        document.querySelectorAll('a[data-target="usuarios"]').forEach((link) => {
+            const liElement = link.closest('li');
+            if (liElement) {
+                liElement.classList.add('sidebar-hidden');
+                liElement.style.cssText = 'display: none !important; visibility: hidden !important; height: 0 !important; overflow: hidden !important;';
+                count++;
+            } else {
+                // Si no hay li (móvil), ocultar el link directamente
+                link.classList.add('sidebar-hidden');
+                link.style.cssText = 'display: none !important; visibility: hidden !important; height: 0 !important; overflow: hidden !important;';
+                count++;
+            }
+        });
+        
+        if (count > 0) {
+            console.log(`✓ ${count} enlace(s) de usuarios oculto(s) (usuario no administrador)`);
+        } else {
+            console.warn('⚠️  No se encontró ningún enlace de usuarios para ocultar');
         }
+    } else {
+        console.log('✓ Enlace de usuarios visible (usuario administrador)');
     }
+
+    // AHORA obtener los links del sidebar que NO están ocultos
+    const sidebarLinks = document.querySelectorAll('a[data-target]:not(.sidebar-hidden)');
+    console.log('📍 Links del sidebar encontrados:', sidebarLinks.length);
 
     if (sidebarLinks.length) {
         sidebarLinks.forEach((link) => {
@@ -76,15 +101,16 @@ const initSidebar = () => {
         const route = e.detail.route;
         const activeLink = document.querySelector(`.sidebar ul li a[data-target="${route}"]`);
 
-        // Resetear todos
-        sidebarLinks.forEach((a) => {
+        // Resetear todos (excepto los ocultos)
+        const allVisibleLinks = document.querySelectorAll('.sidebar ul li a[data-target]:not(.sidebar-hidden)');
+        allVisibleLinks.forEach((a) => {
             a.classList.remove('bg-gray-100', 'text-gray-900');
             a.classList.add('text-gray-600', 'hover:bg-gray-50', 'hover:text-gray-900');
             a.setAttribute('aria-current', 'false');
             a.setAttribute('tabindex', '-1'); 
         });
 
-        if (activeLink) {
+        if (activeLink && !activeLink.classList.contains('sidebar-hidden')) {
             activeLink.classList.remove('text-gray-600', 'hover:bg-gray-50', 'hover:text-gray-900');
             activeLink.classList.add('bg-gray-100', 'text-gray-900');
             activeLink.setAttribute('aria-current', 'page');
@@ -118,7 +144,7 @@ const setupSidebarAccessibility = () => {
     }
 
     // Configurar items como menu items
-    const links = sidebar.querySelectorAll('li a[data-target]');
+    const links = sidebar.querySelectorAll('li a[data-target]:not(.sidebar-hidden)');
     links.forEach((link, index) => {
         link.setAttribute('role', 'menuitem');
         // Inicialmente solo el activo o el primero es focuseable

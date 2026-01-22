@@ -1,0 +1,196 @@
+/**
+ * TABLE LAYOUT - Estilos globales para que las tablas ocupen el 100% del contenedor
+ * Previene desbordamiento y asegura responsive design
+ */
+
+/* --- CONTENEDORES PRINCIPALES --- */
+#pedidos {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 0.5rem;
+}
+
+#productos,
+#inventario,
+#proveedores,
+#recepcion,
+#usuarios,
+#incidencias {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* --- SPACE-Y-6 FIX --- */
+#pedidos.space-y-6,
+#productos.space-y-6,
+#inventario.space-y-6,
+#proveedores.space-y-6,
+#recepcion.space-y-6,
+#usuarios.space-y-6,
+#incidencias.space-y-6 {
+  /* width: 100% !important;  <-- Removed to prevent overflow */
+  /* max-width: 100% !important; */
+  overflow: hidden; /* Mantener overflow hidden para evitar desbordamiento interno */
+}
+
+/* Todos los divs directos deben respetar el ancho */
+#pedidos > *,
+#productos > *,
+#inventario > *,
+#proveedores > *,
+#recepcion > *,
+#usuarios > *,
+#incidencias > * {
+  /* width: 100% !important; <-- Removed */
+  /* max-width: 100% !important; */
+  box-sizing: border-box;
+}
+
+/* --- FLEX CONTAINERS --- */
+.space-y-6 {
+  /* width: 100% !important; */
+  box-sizing: border-box;
+}
+
+.flex.flex-col {
+  /* width: 100% !important; */
+  box-sizing: border-box;
+}
+
+/* --- HEADER CONTAINER (Título + Botón) --- */
+.flex.flex-col.sm\:flex-row.justify-between {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* --- OVERFLOW CONTAINERS --- */
+.overflow-x-auto {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Remover desbordamiento horizontal innecesario */
+.overflow-x-auto > * {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* --- INLINE BLOCK FIX --- */
+.inline-block.min-w-full {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* --- SHADOW WRAPPER --- */
+.shadow.overflow-hidden {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+.shadow.overflow-hidden.border-b {
+  overflow: visible !important;
+}
+
+/* --- TABLA CONTENEDOR --- */
+div[id*="tabla"],
+div[id*="Tabla"],
+div[id*="grid"],
+div[id*="Grid"],
+.gridjs-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+/* --- ASEGURAR QUE GRID.JS RESPETE EL ANCHO --- */
+.gridjs-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.gridjs-head,
+.gridjs-body,
+.gridjs-footer {
+  width: 100% !important;
+}
+
+.gridjs-tr {
+  display: table-row;
+  width: 100%;
+}
+
+.gridjs-td,
+.gridjs-th {
+  word-wrap: break-word;
+  word-break: break-word;
+  white-space: normal;
+}
+
+/* --- RESPONSIVE FIX --- */
+@media (max-width: 640px) {
+  .inline-block.min-w-full {
+    min-width: unset !important;
+  }
+
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Asegurar que en mobile también respete el ancho */
+  #pedidos > div,
+  #productos > div,
+  #inventario > div,
+  #proveedores > div,
+  #recepcion > div,
+  #usuarios > div,
+  #incidencias > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+/* --- PADDING CORRECTION --- */
+.p-4 {
+  box-sizing: border-box !important;
+}
+
+.sm\:px-6,
+.lg\:px-8 {
+  box-sizing: border-box !important;
+}
+
+/* --- NEGATIVE MARGIN FIX --- */
+.-my-2 {
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* --- CONTENTAREA PARENT --- */
+#contentArea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* --- MAIN PARENT --- */
+main.flex-1 {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: visible;
+}

@@ -1,57 +1,98 @@
-<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-md w-full space-y-8">
-        <div>
-            <img class="mx-auto h-12 w-auto" src="../assets/header/image/logo.png" alt="SmartEconomat">
-            <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
-                Crear una cuenta nueva
-            </h2>
-        </div>
-        <form class="mt-8 space-y-6" id="formRegistro">
-            <div class="rounded-md shadow-sm -space-y-px">
-                <div>
-                    <label for="nombre" class="sr-only">Nombre Completo</label>
-                    <input id="nombre" name="nombre" type="text" required
-                        class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-brand-red focus:border-brand-red focus:z-10 sm:text-sm"
-                        placeholder="Nombre Completo">
-                    <span id="error-nombre" class="text-red-500 text-xs mt-1 block"></span>
-                </div>
-                <div>
-                    <label for="username" class="sr-only">Usuario</label>
-                    <input id="username" name="username" type="text" required
-                        class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-brand-red focus:border-brand-red focus:z-10 sm:text-sm"
-                        placeholder="Usuario">
-                    <span id="error-username" class="text-red-500 text-xs mt-1 block"></span>
-                </div>
-                <div>
-                    <label for="email" class="sr-only">Email</label>
-                    <input id="email" name="email" type="email" required
-                        class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-brand-red focus:border-brand-red focus:z-10 sm:text-sm"
-                        placeholder="Email">
-                    <span id="error-email" class="text-red-500 text-xs mt-1 block"></span>
-                </div>
-                <div>
-                    <label for="password" class="sr-only">Contraseña</label>
-                    <input id="password" name="password" type="password" required
-                        class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-brand-red focus:border-brand-red focus:z-10 sm:text-sm"
-                        placeholder="Contraseña">
-                    <span id="error-password" class="text-red-500 text-xs mt-1 block"></span>
-                </div>
-            </div>
-
-            <div class="flex items-center justify-between">
-                <div class="text-sm">
-                    <a href="login" class="font-medium text-brand-red hover:text-brand-dark" data-link>
-                        ¿Ya tienes cuenta? Inicia sesión
-                    </a>
-                </div>
-            </div>
-
-            <div>
-                <button type="submit"
-                    class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-brand-red hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red">
-                    Registrarse
-                </button>
-            </div>
-        </form>
+<div
+  class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8"
+>
+  <div class="max-w-md w-full space-y-8">
+    <div>
+      <img
+        class="mx-auto h-12 w-auto"
+        src="../assets/header/image/logo.png"
+        alt="SmartEconomat"
+      />
+      <h2 class="mt-6 text-center text-3xl font-extrabold text-black">
+        Crear una cuenta nueva
+      </h2>
     </div>
+    <form class="mt-8 space-y-6" id="formRegistro">
+      <div class="rounded-md shadow-sm -space-y-px">
+        <div>
+          <label for="nombre" class="sr-only">Nombre Completo</label>
+          <input
+            id="nombre"
+            name="nombre"
+            type="text"
+            required
+            class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-brand-red focus:border-brand-red focus:z-10 sm:text-sm"
+            placeholder="Nombre Completo"
+          />
+          <span
+            id="error-nombre"
+            class="text-red-500 text-xs mt-1 block"
+          ></span>
+        </div>
+        <div>
+          <label for="username" class="sr-only">Usuario</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            required
+            class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-brand-red focus:border-brand-red focus:z-10 sm:text-sm"
+            placeholder="Usuario"
+          />
+          <span
+            id="error-username"
+            class="text-red-500 text-xs mt-1 block"
+          ></span>
+        </div>
+        <div>
+          <label for="email" class="sr-only">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-brand-red focus:border-brand-red focus:z-10 sm:text-sm"
+            placeholder="Email"
+          />
+          <span id="error-email" class="text-red-500 text-xs mt-1 block"></span>
+        </div>
+        <div>
+          <label for="password" class="sr-only">Contraseña</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            required
+            class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-brand-red focus:border-brand-red focus:z-10 sm:text-sm"
+            placeholder="Contraseña"
+          />
+          <span
+            id="error-password"
+            class="text-red-500 text-xs mt-1 block"
+          ></span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <div class="text-sm">
+          <a
+            href="login"
+            class="font-medium text-brand-red hover:text-brand-dark"
+            data-link
+          >
+            ¿Ya tienes cuenta? Inicia sesión
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <button
+          type="submit"
+          class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-brand-red hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red"
+        >
+          Registrarse
+        </button>
+      </div>
+    </form>
+  </div>
 </div>

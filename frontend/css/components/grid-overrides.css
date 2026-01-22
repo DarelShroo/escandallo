@@ -1,30 +1,118 @@
 /* GRID.JS OVERRIDES - Combined styles for Search and Pagination */
 
+/* --- CONTENEDOR GLOBAL DE LA TABLA --- */
+/* Asegurar que las tablas ocupen el 100% del contenedor sin desbordarse */
+div[id*="tabla"],
+div[id*="grid"],
+.gridjs-container {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden; /* Prevent container from causing page scroll */
+  overflow-y: visible;
+}
+
+.gridjs-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  overflow-y: hidden !important; /* No internal vertical scroll */
+  overflow-x: auto !important; /* Enable horizontal scroll if absolutely needed */
+}
+
+.gridjs-table {
+  min-width: 100% !important; /* Allow expansion */
+  width: 100% !important; /* Strict 100% width */
+  border-collapse: collapse !important;
+  table-layout: auto !important;
+}
+
+/* Asegurar que todas las celdas usen box-sizing correcto */
+.gridjs-table * {
+  box-sizing: border-box !important;
+}
+
+/* ============================================
+   FOCUS VISIBILITY - Padding para que el outline se vea
+   ============================================ */
+
+/* Contenedores de tabla necesitan padding para que el focus outline sea visible */
+.gridjs-wrapper {
+  padding: 4px !important; /* Espacio para el outline de 3px + offset de 2px */
+}
+
+/* El thead necesita padding superior para que el outline se vea arriba */
+.gridjs-thead {
+  position: relative;
+  padding: 4px 0 !important;
+}
+
+/* Asegurar que las celdas th tengan espacio para mostrar el focus */
+th.gridjs-th {
+  position: relative;
+  /* El outline se dibujará fuera del elemento, así que necesitamos margen en el contenedor */
+}
+
+/* Forzar que el focus outline sea visible en encabezados */
+th.gridjs-th:focus,
+th.gridjs-th:focus-visible,
+th.gridjs-th-sort:focus,
+th.gridjs-th-sort:focus-visible {
+  outline: 3px solid #4f46e5 !important;
+  outline-offset: 2px !important;
+  z-index: 10 !important;
+  position: relative !important;
+}
+
+/* Asegurar visibilidad del focus en celdas de datos */
+td.gridjs-td button:focus,
+td.gridjs-td button:focus-visible,
+td.gridjs-td a:focus,
+td.gridjs-td a:focus-visible {
+  outline: 3px solid #4f46e5 !important;
+  outline-offset: 2px !important;
+  z-index: 10 !important;
+  position: relative !important;
+}
+
 /* --- SEARCH BAR STYLING --- */
 /* Fix for search input being too close to the edge */
 .gridjs-head {
-  padding: 1rem !important; /* Ensure padding on all sides, specifically left/right */
-  width: 100%;
+  padding: 1rem !important;
+  width: 100% !important;
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 1rem !important;
+  position: relative !important;
 }
 
 .gridjs-search {
   float: none !important;
-  width: 100%;
-  margin-bottom: 0.5rem;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  margin-bottom: 0 !important;
+  min-width: 250px !important;
+  max-width: 600px !important;
 }
 
 .gridjs-input {
-  width: 100%;
-  max-width: 600px;
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
-  border: 1px solid #d1d5db; /* gray-300 */
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0.6rem 1rem 0.6rem 2.5rem !important; /* Espacio para el icono a la izquierda */
+  font-size: 0.95rem;
+  border: 1px solid #d1d5db;
   border-radius: 0.75rem;
-  background-color: #f9fafb; /* gray-50 */
+  background-color: #f9fafb;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B7280' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0.75rem center;
+  background-size: 1.25rem;
   transition: all 0.2s ease-in-out;
-  color: #1f2937; /* gray-800 */
+  color: #1f2937;
   appearance: none;
-  margin-left: 0; /* Reset generic margin if any */
 }
 
 .gridjs-input:focus {
@@ -32,6 +120,44 @@
   background-color: #ffffff;
   border-color: #d32f2f; /* brand-red */
   box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.15);
+}
+
+/* Placeholder más oscuro para mejor visibilidad */
+.gridjs-input::placeholder {
+  color: #374151 !important; /* gray-700 */
+  opacity: 1 !important;
+}
+
+/* Botón de acción personalizado junto a la búsqueda */
+.grid-action-button,
+#productos-action-btn-container {
+  flex-shrink: 0 !important;
+  margin-left: auto !important;
+  margin-bottom: 0 !important;
+  align-self: center !important;
+}
+
+/* Responsive: stack button below search on small screens */
+@media (max-width: 640px) {
+  .gridjs-head {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .gridjs-search {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .grid-action-button,
+  #productos-action-btn-container {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  #productos-action-btn-container button {
+    width: 100% !important;
+  }
 }
 
 /* --- PAGINATION STYLING --- */
@@ -57,7 +183,20 @@
   pointer-events: none;
 }
 
+/* Grid.js Summary (pagination info) - Always centered */
+.gridjs-summary {
+  text-align: center !important;
+}
+
 /* Grid.js Pagination Buttons */
+/* Grid.js Pagination Buttons */
+.gridjs-pagination .gridjs-pages {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 2px;
+}
+
 .gridjs-pagination .gridjs-pages button {
   display: inline-flex !important;
   align-items: center !important;
@@ -67,13 +206,14 @@
   border: 1px solid #d1d5db !important;
   background-color: white !important;
   color: #6b7280 !important;
-  margin: 0 2px !important;
+  margin: 0 !important; /* Managed by gap */
   font-size: 0.875rem !important;
   line-height: 1.25rem !important;
   font-weight: 500 !important;
   width: auto !important;
   height: auto !important;
   min-width: 2.5rem !important;
+  white-space: nowrap !important; /* Prevent text wrap inside button */
   text-align: center !important;
 }
 
@@ -105,4 +245,156 @@
   height: 1.25rem;
   width: 1.25rem;
   display: block;
+}
+/* --- OPTIMIZACIÓN PARA NO DESBORDAMIENTO --- */
+/* Contenedores de tablas deben respetar el ancho del padre */
+.space-y-6 > .flex:has(> div[id*="tabla"]),
+.space-y-6 > .flex:has(> div[id*="grid"]) {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Wrapper de la tabla */
+.overflow-x-auto {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.inline-block.min-w-full {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: block !important;
+}
+
+/* Shadow y border wrapper */
+.shadow.overflow-hidden {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+/* Contenedor de la tabla dentro del wrapper */
+div[id*="tabla"][class*="p-"],
+div[id*="grid"][class*="p-"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* ============================================
+   RESPONSIVE: Layout vertical de paginación en móvil
+   ============================================ */
+@media (max-width: 768px) {
+  /* Forzar layout de columna para apilar botones debajo del texto */
+  .gridjs-pagination {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 1rem !important;
+    padding: 1rem !important;
+  }
+
+  /* Texto resumen: centrado y con ancho completo */
+  .gridjs-summary {
+    width: 100% !important;
+    text-align: center !important;
+    margin-bottom: 0.5rem !important;
+    order: 1 !important;
+  }
+
+  /* Contenedor de botones: centrado y debajo del texto */
+  .gridjs-pages {
+    width: 100% !important;
+    justify-content: center !important;
+    order: 2 !important;
+  }
+
+  /* Botones más pequeños en móvil */
+  .gridjs-pagination .gridjs-pages button {
+    padding: 0.375rem 0.625rem !important;
+    font-size: 0.8rem !important;
+    min-width: 2rem !important;
+  }
+}
+
+/* ============================================
+   CONSISTENCIA GLOBAL DE TABLAS
+   Asegura que todas las tablas tengan la misma estética
+   ============================================ */
+
+/* Todas las tablas Grid.js deben tener la misma estructura de contenedor */
+#tablaProductos,
+#tablaPedidos,
+#tablaProveedores,
+#tablaUsuarios,
+#gridInventario,
+#tabla-pedidos-recepcion {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+  height: auto !important;
+}
+
+/* Contenedores padre de las tablas */
+#productos .flex.flex-col,
+#pedidos .flex.flex-col,
+#proveedores .flex.flex-col,
+#usuarios .flex.flex-col,
+#inventario .bg-white.shadow,
+#recepcion .flex.flex-col {
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+/* Wrapper de overflow común en todas las vistas */
+#productos .overflow-x-auto,
+#pedidos .overflow-x-auto,
+#proveedores .overflow-x-auto,
+#usuarios .overflow-x-auto,
+#inventario .overflow-x-auto,
+#recepcion .overflow-x-auto {
+  width: 100% !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+}
+
+/* Shadow container común */
+.shadow.overflow-hidden.border-b.border-gray-200.sm\:rounded-lg {
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+/* Asegurar que todos los Grid.js containers tengan el mismo estilo */
+.gridjs-container {
+  background: white !important;
+  border-radius: 8px !important;
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Headers de tabla consistentes - Tamaño extremadamente reducido */
+.gridjs-th {
+  background-color: #f9fafb !important;
+  color: #374151 !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  font-size: 0.6rem !important;
+  letter-spacing: 0.05em !important;
+  padding: 0.15rem 0.75rem !important; /* Reducido al máximo */
+  height: auto !important;
+}
+
+/* Celdas de datos consistentes */
+.gridjs-td {
+  padding: 1rem 1.5rem !important;
+  color: #111827 !important;
+  font-size: 0.875rem !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* Hover en filas */
+.gridjs-tr:hover .gridjs-td {
+  background-color: #f9fafb !important;
 }

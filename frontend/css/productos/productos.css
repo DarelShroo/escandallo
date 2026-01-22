@@ -1,66 +1,52 @@
-/* productos.css */
-#tablaProductos {
-  min-height: 400px;
-  contain: content;
-}
-.gridjs-container {
-  color: #4b5563; /* text-gray-700 */
-}
-.gridjs-wrapper {
-  border-radius: 0.5rem;
-  box-shadow:
-    0 1px 3px 0 rgba(0, 0, 0, 0.1),
-    0 1px 2px 0 rgba(0, 0, 0, 0.06);
-  min-height: 480px; /* Approx height of 10 rows */
-}
-
-/* Enhanced Search Field Styling */
-.gridjs-head {
-  height: auto !important; /* Allow dynamic height for the search bar */
-  padding: 1rem 0 1.5rem 0; /* Add top/bottom padding */
-}
-
-.gridjs-search {
-  float: none !important; /* Disable default float to allow full styling */
+/* Productos page specific styles */
+#productos {
   width: 100%;
-  margin-bottom: 0.5rem;
+  max-width: 100%;
 }
 
-.gridjs-input {
-  width: 100%;
-  max-width: 600px; /* Make it significantly larger/wider */
-  padding: 0.75rem 1.5rem; /* Larger padding for comfortable typing */
-  font-size: 1rem;
-  border: 1px solid #d1d5db; /* gray-300 */
-  border-radius: 0.75rem; /* Rounded corners (approx 12px) - user asked for "redondeados", this is nicer than full pill sometimes, but pill (9999px) is also good. Let's go with 0.75rem for a modern look. */
-  background-color: #f9fafb; /* gray-50 */
-  transition: all 0.2s ease-in-out;
-  color: #1f2937; /* gray-800 */
-  appearance: none;
+/* Header layout - ensure button stays on right */
+#productos > div:first-child {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 1rem !important;
+  width: 100% !important;
+  padding: 6px !important; /* Espacio justo para que se vea el foco */
 }
 
-.gridjs-input:focus {
-  outline: none;
-  background-color: #ffffff;
-  border-color: #d32f2f; /* brand-red */
-  box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.15); /* Soft red ring */
+/* Title on left */
+#productos h1 {
+  flex: 0 0 auto !important;
+  margin-right: auto !important;
 }
 
-.gridjs-footer {
-  height: 70px; /* Reserve space for pagination */
-  min-height: 70px;
+/* Button container on right */
+#productos > div:first-child > div:last-child {
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  width: auto !important;
 }
 
-/* Modal Productos - Tamaño compacto */
-#modalProducto {
-  z-index: 10001 !important;
+/* Ensure button doesn't shrink */
+#btnNuevoProducto {
+  white-space: nowrap !important;
 }
 
-#modalProducto .bg-white {
-  max-width: 500px !important;
-}
+/* Responsive: stack on small screens */
+@media (max-width: 640px) {
+  #productos > div:first-child {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    flex-wrap: wrap !important;
+  }
 
-#modalProducto .max-w-2xl {
-  max-width: 500px !important;
-}
+  #productos > div:first-child > div:last-child {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
 
+  #btnNuevoProducto {
+    width: 100% !important;
+  }
+}

@@ -106,6 +106,26 @@ export function router(config = {}) {
   }
 
   /**
+   * Actualiza el estado activo de la barra lateral según la ruta actual.
+   * @param {string} routeName - Nombre de la ruta actual.
+   */
+  function updateSidebarActiveState(routeName) {
+    const sidebar = document.querySelector('.sidebar');
+    if (!sidebar) return;
+
+    // Remove active class from all items
+    sidebar.querySelectorAll('li').forEach(li => {
+      li.classList.remove('active');
+    });
+
+    // Add active class to the current route's item
+    const activeLink = sidebar.querySelector(`a[data-target="${routeName}"]`);
+    if (activeLink) {
+      activeLink.parentElement.classList.add('active');
+    }
+  }
+
+  /**
    * Carga una ruta específica.
    * @param {string} name - Nombre de la ruta.
    * @param {Object} options - Opciones de carga.
@@ -145,13 +165,14 @@ export function router(config = {}) {
       }
 
       if (userRole !== 'admin') {
-        console.warn('Access denied: User is not admin');
+        console.warn('⛔ Acceso denegado: El usuario no es administrador. Ruta /usuarios está protegida.');
 
         if (targetId === 'contentArea') {
           return loadRoute('dashboard', { targetId: 'contentArea', position: 'replace' });
         }
         return;
       }
+      console.log('✓ Acceso permitido: Usuario administrador accediendo a /usuarios');
     }
 
     const entry = routes[name];
@@ -173,6 +194,9 @@ export function router(config = {}) {
       insertHtml(container, html, position);
 
       loadScripts(entry);
+
+      // Update sidebar active state
+      updateSidebarActiveState(name);
 
       if (updateHistory) {
         history.pushState(null, "", `/${name}`);

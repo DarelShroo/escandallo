@@ -556,3 +556,14 @@ textarea::placeholder {
 .modal textarea::placeholder {
   color: #3b3b3b;
 }
+/* ============================================
+   SIDEBAR - CONTROL DE ACCESO
+   ============================================ */
+
+/* Ocultar elementos del sidebar según permisos */
+.sidebar-hidden {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}

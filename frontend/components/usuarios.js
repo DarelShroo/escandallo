@@ -110,12 +110,14 @@ export function init() {
                     return h('div', { className: 'flex justify-end space-x-2' },
                         h('button', {
                             className: 'text-brand-red hover:text-brand-dark mr-2',
+                            'aria-label': 'Editar usuario',
                             onClick: () => openModal(id)
                         }, h('svg', { className: 'h-5 w-5', xmlns: 'http://www.w3.org/2000/svg', fill: 'none', viewBox: '0 0 24 24', stroke: 'currentColor' },
                             h('path', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': '2', d: 'M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z' })
                         )),
                         h('button', {
                             className: 'text-red-600 hover:text-red-900',
+                            'aria-label': 'Eliminar usuario',
                             onClick: () => deleteUsuario(id)
                         }, h('svg', { className: 'h-5 w-5', xmlns: 'http://www.w3.org/2000/svg', fill: 'none', viewBox: '0 0 24 24', stroke: 'currentColor' },
                             h('path', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': '2', d: 'M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16' })
@@ -130,6 +132,7 @@ export function init() {
             data: gridData,
             search: true,
             resizable: true,
+            autoWidth: false, /* Igual que en Productos */
             pagination: {
                 limit: 10
             },
@@ -142,7 +145,9 @@ export function init() {
                     'previous': html('<div class="flex items-center justify-center" aria-label="Anterior"><span class="sr-only">Anterior</span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" /></svg></div>'),
                     'next': html('<div class="flex items-center justify-center" aria-label="Siguiente"><span class="sr-only">Siguiente</span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg></div>'),
                     'showing': 'Mostrando',
-                    'results': () => 'resultados'
+                    'results': () => 'resultados',
+                    'to': 'al',
+                    'of': 'de'
                 }
             },
             className: {

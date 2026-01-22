@@ -1,117 +1,52 @@
-/* RECEPCIÓN */
-
-.recepcion-list-container,
-.recepcion-form-container {
-    padding: 2rem;
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+/* Recepción page specific styles */
+#recepcion {
+  width: 100%;
+  max-width: 100%;
 }
 
-.recepcion-form-container h2 {
-    margin-bottom: 1.5rem;
-    color: var(--color-principal);
+/* Header layout - ensure button stays on right */
+#recepcion > div:first-child {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 1rem !important;
+  width: 100% !important;
+  padding: 6px !important; /* Espacio justo para que se vea el foco */
 }
 
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
+/* Title on left */
+#recepcion h1 {
+  flex: 0 0 auto !important;
+  margin-right: auto !important;
 }
 
-.pedido-info {
-    display: flex;
-    gap: 2rem;
-    margin-bottom: 2rem;
-    padding: 1rem;
-    background-color: var(--color-gris-claro);
-    border-radius: 6px;
+/* Button container on right */
+#recepcion > div:first-child > div:last-child {
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  width: auto !important;
 }
 
-.pedido-info p {
-    margin: 0;
-    font-size: 1.1rem;
+/* Ensure button doesn't shrink */
+#btnNuevaRecepcion {
+  white-space: nowrap !important;
 }
 
-/* Tabla de productos en recepción */
-#tabla-productos-recepcion input[type="number"] {
-    width: 100px;
-    padding: 0.5rem;
-    border: 1px solid var(--color-borde);
-    border-radius: 4px;
-    color: #1f1f1f;
-}
+/* Responsive: stack on small screens */
+@media (max-width: 640px) {
+  #recepcion > div:first-child {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    flex-wrap: wrap !important;
+  }
 
-#tabla-productos-recepcion input[type="text"] {
-    width: 100%;
-    padding: 0.5rem;
-    border: 1px solid var(--color-borde);
-    border-radius: 4px;
-    color: #1f1f1f;
-}
+  #recepcion > div:first-child > div:last-child {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
 
-#tabla-productos-recepcion input::placeholder {
-    color: #3b3b3b;
-    opacity: 1;
-}
-
-.form-actions {
-    margin-top: 2rem;
-    display: flex;
-    justify-content: flex-end;
-    gap: 1rem;
-}
-
-.btn-secondary {
-    background-color: #e0e0e0;
-    color: var(--color-texto);
-    border: 1px solid var(--color-borde);
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.btn-secondary:hover {
-    opacity: 0.9;
-}
-
-.status-pendiente {
-    color: #f39c12;
-    font-weight: bold;
-}
-
-.status-en_proceso {
-    color: #3498db;
-    font-weight: bold;
-}
-
-.status-recibido {
-    color: #27ae60;
-    font-weight: bold;
-}
-
-.status-cancelado {
-    color: #c0392b;
-    font-weight: bold;
-}
-
-.badge {
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
-}
-
-.badge.status-pendiente {
-    background-color: #fff3cd;
-    color: #856404;
-    border-color: #ffeeba;
-}
-
-.badge.status-recibido {
-    background-color: #d4edda;
-    color: #155724;
-    border-color: #c3e6cb;
+  #btnNuevaRecepcion {
+    width: 100% !important;
+  }
 }

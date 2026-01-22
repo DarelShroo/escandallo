@@ -139,6 +139,32 @@ export class AccessibilityManager {
   }
 
   /**
+   * Obtiene elementos focusables dentro de un contenedor
+   */
+  getFocusableElements(container = document) {
+    const selector = [
+      'a[href]',
+      'button:not([disabled])',
+      'textarea:not([disabled])',
+      'input[type="text"]:not([disabled])',
+      'input[type="radio"]:not([disabled])',
+      'input[type="checkbox"]:not([disabled])',
+      'input[type="password"]:not([disabled])',
+      'input[type="email"]:not([disabled])',
+      'input[type="number"]:not([disabled])',
+      'input[type="date"]:not([disabled])',
+      'input[type="time"]:not([disabled])',
+      'select:not([disabled])',
+      '[tabindex]:not([tabindex="-1"])'
+    ].join(',');
+    
+    return Array.from(container.querySelectorAll(selector)).filter(el => {
+      // Excluir elementos ocultos
+      return el.offsetParent !== null || el.offsetHeight > 0 || el.offsetWidth > 0;
+    });
+  }
+
+  /**
    * Activa focus trap para modal (mantiene focus dentro)
    */
   activateFocusTrap(element) {

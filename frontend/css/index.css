@@ -38,6 +38,8 @@ body {
   background-color: var(--color-fondo);
   color: var(--color-texto);
   min-width: 350px;
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 
 body::after {
@@ -68,4 +70,9 @@ body::after {
   justify-content: center;
   align-items: center;
   text-align: center;
+}
+
+/* Global heading styles - Ensure h2 is always black */
+h2 {
+  color: #000000 !important;
 }

@@ -259,7 +259,8 @@ function renderIncidencias(incidencias, container) {
                         <button 
                             class="resolver-incidencia-btn inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-brand-dark hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-red"
                             style="background-color: #b32e25; color: white;"
-                            data-recepcion-id="${incidencia.id}">
+                            data-recepcion-id="${incidencia.id}"
+                            aria-label="Resolver incidencia">
                             <svg class="-ml-1 mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
