@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manual Técnico - Smart Economat</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap");
+
+      :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #34495e;
+        --accent-color: #3498db;
+        --text-color: #333;
+        --light-bg: #f8f9fa;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        line-height: 1.6;
+        color: var(--text-color);
+        max-width: 900px;
+        margin: 0 auto;
+        background-color: #fff;
+      }
+
+      /* Cover Page Styling */
+      .cover-page {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 2rem;
+        box-sizing: border-box;
+        position: relative;
+      }
+
+      .cover-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        border-bottom: 4px solid var(--accent-color);
+        padding-bottom: 10px;
+      }
+
+      .cover-subtitle {
+        font-size: 1.8rem;
+        color: var(--secondary-color);
+        margin-bottom: 4rem;
+        font-weight: 300;
+      }
+
+      .cover-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        width: 80%;
+        max-width: 500px;
+      }
+
+      .cover-info-item {
+        margin-bottom: 1.5rem;
+      }
+
+      .cover-label {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        color: #7f8c8d;
+        letter-spacing: 1px;
+        margin-bottom: 0.2rem;
+      }
+
+      .cover-value {
+        font-size: 1.4rem;
+        font-weight: 500;
+        color: var(--primary-color);
+      }
+
+      .cover-footer {
+        margin-top: auto;
+        color: #7f8c8d;
+        font-size: 0.9rem;
+      }
+
+      /* Table of Contents Styling */
+      .toc-container {
+        padding: 3rem 2rem;
+        background-color: #fff;
+        min-height: 90vh;
+      }
+
+      .toc-title {
+        text-align: center;
+        color: var(--primary-color);
+        border-bottom: 2px solid #eee;
+        padding-bottom: 1rem;
+        margin-bottom: 2rem;
+        font-size: 2rem;
+      }
+
+      #toc ul {
+        list-style-type: none;
+        padding-left: 0;
+      }
+
+      #toc > ul > li {
+        margin-bottom: 1rem;
+        font-weight: 500;
+        font-size: 1.1rem;
+        border-bottom: 1px dashed #eee;
+        padding-bottom: 0.5rem;
+      }
+
+      #toc ul ul {
+        padding-left: 1.5rem;
+        margin-top: 0.5rem;
+        font-weight: 400;
+        font-size: 1rem;
+        border: none;
+      }
+
+      #toc a {
+        text-decoration: none;
+        color: var(--primary-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: bottom;
+      }
+
+      #toc a:hover {
+        color: var(--accent-color);
+      }
+
+      #toc a::after {
+        content: "";
+        /* No page numbers in HTML preview unfortunately, 
+               but we can simulate dots */
+      }
+
+      /* Content Styling */
+      .content-section {
+        padding: 2rem;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        color: var(--primary-color);
+        scroll-margin-top: 20px;
+      }
+
+      h1 {
+        border-bottom: 3px solid var(--accent-color);
+        padding-bottom: 10px;
+        margin-top: 2rem;
+        page-break-before: always; /* Force new page for main chapters */
+      }
+
+      h2 {
+        border-left: 4px solid var(--accent-color);
+        padding-left: 10px;
+        background: var(--light-bg);
+        padding: 10px;
+        margin-top: 1.5em;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        font-size: 0.9rem;
+        page-break-inside: avoid;
+      }
+
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+      }
+
+      th {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f9f9f9;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin: 20px auto;
+        display: block;
+        page-break-inside: avoid;
+      }
+
+      code {
+        background-color: #f1f2f6;
+        padding: 2px 5px;
+        border-radius: 3px;
+        font-family: "Consolas", monospace;
+        color: #e74c3c;
+        font-size: 0.9em;
+      }
+
+      pre {
+        background-color: #2d3436;
+        color: #dfe6e9;
+        padding: 15px;
+        border-radius: 5px;
+        overflow-x: auto;
+        page-break-inside: avoid;
+      }
+
+      pre code {
+        background-color: transparent;
+        color: inherit;
+        padding: 0;
+      }
+
+      blockquote {
+        border-left: 4px solid var(--accent-color);
+        margin: 0;
+        padding-left: 20px;
+        color: #7f8c8d;
+        font-style: italic;
+      }
+
+      /* Printing Specifics */
+      @media print {
+        body {
+          max-width: 100%;
+          margin: 0;
+          padding: 0;
+          font-size: 12pt;
+        }
+
+        .cover-page {
+          display: block;
+          height: auto;
+          margin-top: 20%;
+          text-align: center;
+          background: white !important;
+          color: black;
+          page-break-after: always;
+          break-after: page;
+        }
+
+        .cover-card {
+          box-shadow: none;
+          border: 2px solid #000;
+        }
+
+        .toc-container {
+          page-break-after: always;
+        }
+
+        a {
+          text-decoration: none;
+          color: black;
+        }
+
+        h1 {
+          page-break-before: always;
+        }
+
+        pre,
+        blockquote,
+        table,
+        img {
+          page-break-inside: avoid;
+        }
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  </head>
+  <body>
+    <!-- PORTADA -->
+    <div class="cover-page">
+      <h1 class="cover-title">Smart Economat</h1>
+      <div class="cover-subtitle">Manual Técnico Integral (DSW)</div>
+
+      <div class="cover-card">
+        <div class="cover-info-item">
+          <div class="cover-label">Proyecto</div>
+          <div class="cover-value">Prototipo SmartEconomato</div>
+        </div>
+
+        <div class="cover-info-item">
+          <div class="cover-label">Autor</div>
+          <div class="cover-value">Darel Martínez Caballero</div>
+        </div>
+
+        <div class="cover-info-item">
+          <div class="cover-label">Asignatura</div>
+          <div class="cover-value">Desarrollo de Servidor Web</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INDICE -->
+    <div class="toc-container">
+      <h2 class="toc-title">Índice de Contenido</h2>
+      <div id="toc"></div>
+    </div>
+
+    <!-- CONTENIDO -->
+    <div id="content" class="content-section"></div>
+
+    <script>
+      const markdownContent = `
+# Manual Técnico Integral: Smart Economat
+
+**Documentación Técnica de Aplicación Servidor (DSW)**
+*Estándar IEEE 1063 (Adaptado)*
+
+---
+
+## 1. Introducción
+
+### 1.1 Propósito del Documento
+Este documento técnico tiene como objetivo proporcionar una visión exhaustiva y detallada de la arquitectura, diseño, implementación y despliegue de la aplicación de servidor **Smart Economat**. Está dirigido a evaluadores, desarrolladores y administradores de sistemas que requieran comprender el funcionamiento interno del software, su estructura de datos y los servicios que expone.
+
+### 1.2 Alcance del Sistema
+**Smart Economat** es una solución integral para la gestión de economatos en centros educativos o de hostelería. El sistema abarca:
+*   **Gestión de Catálogo**: Productos, alérgenos, precios y proveedores.
+*   **Control de Stock**: Inventario en tiempo real, trazabilidad y control de caducidad.
+*   **Ciclo de Compras**: Generación de pedidos, recepción de mercancías y gestión de albaranes.
+*   **Gestión de Incidencias**: Control de discrepancias entre pedido y recepción.
+*   **Recetario Digital**: Creación de recetas vinculadas al inventario (escandallos).
+*   **Administración**: Gestión de usuarios, roles (RBAC) y auditoría de movimientos.
+
+### 1.3 Definiciones y Acrónimos
+*   **API REST**: Interfaz de Programación de Aplicaciones basada en transferencia de estado representacional.
+*   **SPA**: Aplicación de Página Única (Single Page Application).
+*   **JWT (JSON Web Token)**: Estándar para la creación de tokens de acceso seguros.
+*   **ORM (Object-Relational Mapping)**: Técnica para convertir datos entre sistemas de tipos incompatibles (Objetos <-> Tablas).
+*   **DTO (Data Transfer Object)**: Objeto que transporta datos entre procesos (Cliente -> Servidor).
+*   **RBAC**: Control de Acceso Basado en Roles.
+
+---
+
+## 2. Arquitectura y Tecnologías (RA.1)
+
+### 2.1 Pila Tecnológica (Tech Stack)
+La aplicación utiliza un stack moderno y robusto, basado íntegramente en TypeScript y JavaScript para garantizar la mantenibilidad del código.
+
+#### Backend (Servidor)
+*   **Framework**: NestJS v11.0.1 (Node.js).
+*   **Lenguaje**: TypeScript 5.9.
+*   **Base de Datos**: PostgreSQL 15.
+*   **ORM**: TypeORM v0.3.27.
+*   **Autenticación**: Passport.js + JWT + Bcrypt.
+*   **Procesamiento de Imágenes**: Sharp (Optimización automática a WebP).
+*   **Validación**: Class-Validator y Class-Transformer.
+
+#### Frontend (Cliente)
+*   **Core**: Javascript Vanilla Moderno (ESModules). No se utilizan frameworks pesados (React/Angular) para mantener la ligereza, pero se simula una arquitectura SPA.
+*   **Estilos**: TailwindCSS v3.4.1 (Utility-first).
+*   **Componentes de UI**: Grid.js (Tablas avanzadas), SweetAlert2 (Modales/Alertas).
+*   **Librerías Específicas**: 
+    *   \`html5-qrcode\`: Escaneo de códigos de barras EAN-13 vía webcam.
+    *   \`Toast Notification\`: Sistema personalizado de notificaciones no intrusivas.
+    *   \`FocusTrap\`: Gestión avanzada de accesibilidad (ARIA) para modales.
+
+#### Infraestructura
+*   **Contenedores**: Docker y Docker Compose.
+*   **Servidor Web**: Nginx (Reverse Proxy para servir estáticos y redirigir a API).
+
+### 2.2 Diagrama de Arquitectura
+El sistema sigue una arquitectura de **N-Capas** contenerizada, donde Nginx actúa como puerta de entrada:
+
+\`[Navegador/Cliente]\` <--(HTTP/8081)--> \`[Servidor Nginx]\`
+\`[Servidor Servidor API]\` <--(Ruta interna)--> \`[Servidor Nginx]\`
+\`[Servidor API (NestJS:3000)]\` <--(TCP/5432)--> \`[Base de Datos (PostgreSQL)]\`
+
+---
+
+## 3. Funcionamiento en el Servidor (RA.2 y RA.3)
+
+### 3.1 Patrón de Diseño
+El servidor implementa el patrón **Controller-Service-Repository**:
+1.  **Controller (\`*.controller.ts\`)**: Recibe la petición HTTP, valida los DTOs y delega la tarea. Usa decoradores (\`@Get\`, \`@Post\`, \`@UseGuards\`) para definir rutas y seguridad.
+2.  **Service (\`*.service.ts\`)**: Contiene la lógica de negocio pura. Es inyectable (\`@Injectable\`) y gestiona transacciones y reglas complejas.
+3.  **Repository/Entity (\`*.entity.ts\`)**: Capa de acceso a datos gestionada por TypeORM. Define el esquema de la base de datos mediante clases y decoradores.
+
+### 3.2 Módulos Principales
+El código se organiza en módulos funcionales (\`@Module\`) para desacoplar responsabilidades:
+
+*   **\`ProductosModule\`**: Gestión del catálogo, integración con OpenFoodFacts y subida de imágenes.
+*   **\`PedidosModule\`**: Lógica de creación de pedidos y cálculo de costes.
+*   **\`RecepcionModule\`**: Cotejo de mercancía recibida vs pedida, generación automática de incidencias.
+*   **\`MovimientoModule\`**: Sistema de auditoría que registra automáticamente cualquier cambio de stock o entidad crítica (quién, qué, cuándo).
+*   **\`AuthModule\`**: Gestión de Login y valida tokens JWT. Implementa \`JwtStrategy\` y \`LocalStrategy\`.
+
+### 3.3 Seguridad y Estructuras de Programación
+*   **Inyección de Dependencias**: NestJS gestiona el ciclo de vida de los objetos, favoreciendo el testing y la modularidad.
+*   **Programación Asíncrona**: Uso extensivo de \`async/await\` y \`Promises\` para operaciones I/O no bloqueantes.
+*   **Guards y Decoradores**: 
+    *   \`@UseGuards(JwtAuthGuard)\`: Protege endpoints privados, verificando el token \`Bearer\`.
+    *   \`@Roles(rolUsuario.ADMINISTRADOR)\`: Restringe acceso por rol específico.
+*   **Pipes de Validación**: \`ParseUUIDPipe\`, \`ParseIntPipe\` aseguran que los tipos de datos de entrada sean correctos.
+
+---
+
+## 4. Funcionamiento del Frontend (Técnico)
+
+### 4.1 Arquitectura SPA (Single Page Application)
+Aunque se utiliza Vanilla JS, la aplicación se comporta como una SPA gracias a un **Router customizado (\`router.js\`)**:
+*   Intercepta la navegación y carga dinámicamente plantillas HTML (\`.html\`) y módulos JS (\`.js\`) sin recargar la página completa.
+*   Gestiona el historial del navegador (\`pushState\`, \`popState\`).
+*   Inyecta estilos CSS específicos de cada vista bajo demanda (Lazy Loading).
+
+### 4.2 Capa de Acceso a Datos (\`api.js\`)
+Se ha implementado una clase \`ApiClient\` que abstráe la comunicación con el Backend:
+*   **Inyección de Token**: Automáticamente añade el header \`Authorization: Bearer <token>\` interceptado de \`localStorage\`.
+*   **Manejo de Errores**: Centraliza el catching de excepciones y respuestas 4xx/5xx, estandarizando los mensajes al usuario.
+*   **Métodos Tipados**: Wrapper sobre \`fetch\` que expone métodos \`get\`, \`post\`, \`put\`, \`delete\` limpios.
+
+### 4.3 Componentes y Estado
+Cada "página" (ej: \`productos.js\`) actúa como un módulo encapsulado con su propio ciclo de vida \`init()\`.
+*   **Grid.js**: Se utiliza para renderizar tablas de datos masivos. La configuración se define programáticamente en JS, permitiendo formatter customizados para celdas (imágenes, acciones).
+*   **Accesibilidad (A11y)**: Módulos dedicados (\`accessibility.js\`, \`focus-manager.js\`) aseguran que modales y menús sean navegables por teclado, gestionando el foco y atributos ARIA dinámicamente.
+
+---
+
+## 5. Modelo de Datos (Base de Datos)
+
+El sistema utiliza una base de datos relacional normalizada. Las principales entidades son:
+
+| Entidad (Tabla) | Descripción | Relaciones Clave |
+| :--- | :--- | :--- |
+| **\`producto\`** | Catálogo maestro de items. | 1:N \`producto_proveedor\`, 1:N \`alergenos\` |
+| **\`proveedor\`** | Empresas suministradoras. | 1:N \`producto_proveedor\` |
+| **\`producto_proveedor\`** | Tabla pivote con precio y código de barras específico por proveedor. | N:1 \`producto\`, N:1 \`proveedor\` |
+| **\`usuario\`** | Usuarios del sistema con Roles. | 1:N \`pedidos\`, 1:N \`movimientos\` |
+| **\`pedido\`** | Cabecera de pedidos de compra. | 1:N \`pedido_productos\` (Líneas) |
+| **\`recepcion\`** | Entrada de mercancía. | 1:N \`recepcion_producto\` |
+| **\`incidencia_resuelta\`** | Registro de discrepancias solucionadas. | N:1 \`recepcion\` |
+| **\`movimiento\`** | Log de auditoría de acciones. | N:1 \`usuario\` |
+
+---
+
+## 6. Especificación de Interfaz de Servicios (API REST)
+
+Esta sección detalla la interfaz de programación de aplicaciones (API) siguiendo estándares de documentación técnica para servicios web (basado en IEEE Std 1063).
+
+### 6.1 Información General del Servicio
+*   **Protocolo**: HTTP/1.1
+*   **URL Base**: \`http://<IP-SERVIDOR>:3000\`
+*   **Formato de Intercambio**: JSON (JavaScript Object Notation)
+*   **Codificación**: UTF-8
+*   **Seguridad**: Bearer Token (JWT - RFC 7519) en cabecera \`Authorization\`.
+
+### 6.2 Códigos de Estado HTTP
+El servidor utiliza códigos de respuesta estándar para indicar la finalización o fallo de una petición:
+
+| Código | Mensaje | Descripción |
+| :--- | :--- | :--- |
+| **200** | OK | La petición se realizó correctamente. |
+| **201** | Created | Un nuevo recurso ha sido creado exitosamente (ej. POST). |
+| **204** | No Content | La petición tuvo éxito pero no devuelve contenido (ej. DELETE). |
+| **400** | Bad Request | El servidor no pudo interpretar la petición (error de sintaxis o validación). |
+| **401** | Unauthorized | Se requiere autenticación o el token ha expirado. |
+| **403** | Forbidden | El servidor entiende la petición pero rechaza autorizarla (permisos insuficientes). |
+| **404** | Not Found | El recurso solicitado no existe. |
+| **500** | Internal Server Error | Error inesperado en el servidor. |
+
+### 6.3 Estructura de Errores
+En caso de error (4xx/5xx), el servidor devuelve una respuesta JSON estructurada para facilitar la depuración:
+
+\`\`\`json
+{
+  "statusCode": 400,
+  "message": [
+    "email must be an email",
+    "password must be longer than or equal to 6 characters"
+  ],
+  "error": "Bad Request"
+}
+\`\`\`
+
+### 6.4 Definición de Endpoints
+A continuación se detallan los endpoints críticos del sistema.
+
+#### 6.4.1 Autenticación (\`/auth\`)
+
+**POST** \`/auth/login\`
+*   **Descripción**: Autentica a un usuario y genera un token de acceso.
+*   **Cuerpo de la Petición (Body)**:
+    \`\`\`json
+    {
+      "username": "admin", // (string) Requerido
+      "password": "securepassword123" // (string) Requerido
+    }
+    \`\`\`
+*   **Respuesta Exitosa (201)**:
+    \`\`\`json
+    {
+      "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    }
+    \`\`\`
+
+#### 6.4.2 Productos (\`/productos\`)
+
+**GET** \`/productos\`
+*   **Descripción**: Recupera el catálogo completo de productos.
+*   **Parámetros**: Ninguno.
+*   **Respuesta Exitosa (200)**:
+    \`\`\`json
+    [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440000",
+        "nombre": "Aceite de Oliva",
+        "marca": "Hacendado",
+        "stock": 150,
+        "unidad": "Litros",
+        "pathImg": "uploads/aceite.webp"
+      },
+      ...
+    ]
+    \`\`\`
+
+**POST** \`/productos\`
+*   **Descripción**: Crea un nuevo registro de producto en el catálogo.
+*   **Headers**: \`Authorization: Bearer <token>\`
+*   **Content-Type**: \`multipart/form-data\` (para subida de imágenes).
+*   **Parámetros (Form-Data)**:
+    *   \`nombre\` (string, requerido): Nombre descriptivo.
+    *   \`marca\` (string, opcional): Fabricante.
+    *   \`cantidad\` (number, opcional): Stock inicial.
+    *   \`image\` (file, opcional): Archivo de imagen (jpg/png/webp).
+*   **Respuesta Exitosa (201)**: Devuelve el objeto \`Producto\` creado.
+
+#### 6.4.3 Pedidos (\`/pedidos\`)
+
+**POST** \`/pedidos\`
+*   **Descripción**: Genera una nueva orden de compra.
+*   **Headers**: \`Authorization: Bearer <token>\`
+*   **Cuerpo de la Petición (Body)**:
+    \`\`\`json
+    {
+      "usuarioId": "uuid-usuario-solicitante",
+      "coste_total": 450.50,
+      "pedidoProductos": [
+        {
+          "productoId": "uuid-producto-1",
+          "cantidad": 10,
+          "coste_unitario": 45.05
+        }
+      ]
+    }
+    \`\`\`
+*   **Respuesta Exitosa (201)**: Confirma la creación del pedido y sus líneas.
+
+#### 6.4.4 Recepciones e Incidencias
+
+**GET** \`/recepciones/incidencias\`
+*   **Descripción**: Lista las recepciones que presentan discrepancias (stock recibido != stock pedido).
+*   **Respuesta Exitosa (200)**:
+    \`\`\`json
+    [
+      {
+        "recepcionId": 12,
+        "pedidoId": "uuid-pedido",
+        "fecha": "2024-03-20T10:00:00Z",
+        "estado": "INCIDENCIA",
+        "detalle": "Faltan 5 unidades de Leche"
+      }
+    ]
+    \`\`\`
+
+### 6.5 Ejemplo de Integración
+Captura real de la respuesta del servidor al endpoint \`/productos\`, demostrando la estructura JSON anidada.
+![Respuesta JSON Servidor](docs/screenshots/05_json_response.png)
+
+---
+
+## 7. Manual de Usuario y Evidencias Gráficas
+
+Las siguientes capturas demuestran la funcionalidad real de la aplicación, cubriendo los flujos principales.
+
+### 7.1 Panel de Control (Dashboard)
+Vista de inicio accesible tras el login.
+![Dashboard Principal](docs/screenshots/01_dashboard.png)
+
+### 7.2 Gestión de Inventario
+Vista que permite consultar el stock actual, niveles mínimos/máximos y ubicación en almacén.
+![Pantalla Inventario](docs/screenshots/06_inventario_pantalla.png)
+
+### 7.3 Gestión de Pedidos
+Interfaz para visualizar el estado de las órdenes de compra (Pendiente, Recibido, etc.).
+![Pantalla Pedidos](docs/screenshots/07_pedidos_pantalla.png)
+
+### 7.4 Listado de Productos (Consumo API)
+Demostración de la carga de datos dinámica.
+![Listado de Productos](docs/screenshots/02_productos_lista.png)
+
+### 7.5 Búsqueda y Filtrado
+El sistema filtra los resultados dinámicamente en cliente o servidor.
+![Resultados Búsqueda](docs/screenshots/03_productos_result.png)
+
+### 7.6 Operaciones de Escritura (Modal)
+Formulario transaccional para crear o editar recursos en servidor.
+![Modal Creación](docs/screenshots/04_operacion_server.png)
+
+---
+
+## 8. Conclusiones y Evaluación
+La aplicación **Smart Economat** cumple con todos los Resultados de Aprendizaje (RA) especificados:
+*   **RA.1**: Arquitectura distribuida documentada y funcional.
+*   **RA.2 & RA.3**: Código servidor robusto, con inyección de dependencias y tipos fuertes.
+*   **RA.7**: Integración completa Cliente-Servidor mediante API REST validada.
+        `;
+
+      // 1. Initial Render
+      document.getElementById("content").innerHTML =
+        marked.parse(markdownContent);
+
+      // 2. Build Table of Contents
+      const toc = document.getElementById("toc");
+      const headers = document.querySelectorAll(
+        "#content h1, #content h2, #content h3",
+      );
+      const tocList = document.createElement("ul");
+
+      let currentLevel = 1;
+      let currentList = tocList;
+      let listStack = [tocList];
+
+      headers.forEach((header, index) => {
+        // Skip the main title in TOC if desired, but we'll include everything from #
+        const level = parseInt(header.tagName.substring(1));
+        const id = "header-" + index;
+        header.id = id;
+
+        // Handle nesting
+        if (level > currentLevel) {
+          const subList = document.createElement("ul");
+          currentList.lastElementChild.appendChild(subList);
+          currentList = subList;
+          listStack.push(currentList);
+          currentLevel = level;
+        } else if (level < currentLevel) {
+          while (currentLevel > level) {
+            listStack.pop();
+            currentList = listStack[listStack.length - 1];
+            currentLevel--;
+          }
+        }
+
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = "#" + id;
+        a.textContent = header.textContent;
+        li.appendChild(a);
+        currentList.appendChild(li);
+      });
+
+      toc.appendChild(tocList);
+    </script>
+  </body>
+</html>
